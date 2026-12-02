@@ -4,19 +4,19 @@
     "companies": [
       {
         "name": "Cateroute",
-        "summary": "Software that tells catering crews what to bring and where to go.",
+        "summary": "Cateroute keeps catering and banquet teams in sync, from the order to cleanup, for caterers, hotels and venues.",
         "featured": true,
         "category": "Work",
         "logo": "/logos/cateroute-symbol.svg",
         "website": "https://cateroute.com",
-        "meta": "Co-Founder · 2 mos",
+        "meta": "Co-Founder · 3 mos",
         "location": "Seattle, Washington, United States",
         "roles": [
           {
             "title": "Co-Founder",
-            "dates": "Oct 2026 – Present · 2 mos",
+            "dates": "Oct 2026 – Present · 3 mos",
             "bullets": [
-              "Software that tells catering crews what to bring and where to go.",
+              "Software that keeps catering and banquet teams in sync, from the order to cleanup, for caterers, hotels and venues.",
               "Building it with my co-founder, Juwita Jessica Pangestu."
             ],
             "bulletLinks": { "Juwita Jessica Pangestu": "https://www.linkedin.com/in/juwita-jessica-pangestu/" },
@@ -60,12 +60,12 @@
         "category": "Clubs",
         "logo": "/logos/swecc.png",
         "website": "https://swecc.org/",
-        "meta": "Part-time · 7 mos",
+        "meta": "Part-time · 8 mos",
         "location": "Seattle, Washington, United States",
         "roles": [
           {
             "title": "Technical Officer",
-            "dates": "May 2026 – Present · 7 mos",
+            "dates": "May 2026 – Present · 8 mos",
             "meta": "Hybrid",
             "bullets": [
               "Keep the club's website updated.",
@@ -83,12 +83,12 @@
         "category": "Work",
         "logo": "/logos/UW_Logo.png",
         "website": "https://hfs.uw.edu",
-        "meta": "Part-time · 1 yr 3 mos",
+        "meta": "Part-time · 1 yr 4 mos",
         "location": "Seattle, Washington, United States",
         "roles": [
           {
             "title": "Student Assistant (Catering)",
-            "dates": "Sep 2025 – Present · 1 yr 3 mos",
+            "dates": "Sep 2025 – Present · 1 yr 4 mos",
             "meta": "On-site",
             "bullets": [
               "Set up, run and clean up catering for campus events."

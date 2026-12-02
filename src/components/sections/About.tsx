@@ -136,7 +136,7 @@ export default function About() {
                 Originally from Jakarta, Indonesia. I moved to Seattle at 15, accelerated through a high school completion program at Bellevue College, and entered the University of Washington's Informatics program as a junior.
               </p>
               <p>
-                Now I'm building Cateroute with my co-founder. Before that, I shipped full-stack features and semantic search at Whitespace Solutions and built AI automation for cybersecurity at Sector. The through line is AI ethics, human-computer interaction, and tools people actually use.
+                Right now I'm building Cateroute with my cofounder Jess, software that keeps catering and banquet teams in sync, from the order to cleanup. Before that, I shipped full-stack features and semantic search at Whitespace Solutions and built AI automation for cybersecurity at Sector. The through line is AI ethics, human-computer interaction, and tools people actually use.
               </p>
             </div>
           </m.article>

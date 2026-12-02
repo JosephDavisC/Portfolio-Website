@@ -4,6 +4,12 @@ The history of joechamdani.com, newest first. Each version links its GitHub Rele
 
 ## Next
 
+## v2.7.8: New Cateroute description (1 Dec 2026)
+
+[Release notes](https://github.com/JosephDavisC/Portfolio-Website/releases/tag/v2.7.8)
+
+- **New Cateroute description.** Cateroute is now described as software that keeps catering and banquet teams in sync, from the order to cleanup, matching LinkedIn.
+
 ## v2.7.7: Academic portfolio address (22 Nov 2026)
 
 [Release notes](https://github.com/JosephDavisC/Portfolio-Website/releases/tag/v2.7.7)
