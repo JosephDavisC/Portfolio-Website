@@ -4,6 +4,12 @@ The history of joechamdani.com, newest first. Each version links its GitHub Rele
 
 ## Next
 
+## v2.7.9: INFO 356 Bridge project (8 Dec 2026)
+
+[Release notes](https://github.com/JosephDavisC/Portfolio-Website/releases/tag/v2.7.9)
+
+- **INFO 356 project.** Bridge, my INFO 356 team's AI mental health support prototype, is on the projects page.
+
 ## v2.7.8: New Cateroute description (1 Dec 2026)
 
 [Release notes](https://github.com/JosephDavisC/Portfolio-Website/releases/tag/v2.7.8)

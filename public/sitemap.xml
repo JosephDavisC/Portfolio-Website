@@ -230,7 +230,7 @@
   </url>
   <url>
     <loc>https://joechamdani.com/projects/</loc>
-    <lastmod>2026-10-23</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -276,6 +276,11 @@
       <image:loc>https://joechamdani.com/images/portfolio/AI_Job_Market_&amp;_LLM_Growth.png</image:loc>
       <image:title>INFO 201: AI Job Market &amp; LLM Growth</image:title>
       <image:caption>AI Job Market and LLM Growth analysis using R and Kaggle data</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://joechamdani.com/images/portfolio/info356-bridge.jpg</image:loc>
+      <image:title>INFO 356: Bridge Mental Health App</image:title>
+      <image:caption>Three Bridge app screens: the Support tab, the handoff sheet, and the next-morning memory review</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://joechamdani.com/images/portfolio/devnet.PNG</image:loc>

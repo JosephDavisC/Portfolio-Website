@@ -174,6 +174,18 @@
     "demoLabel": "Report"
   },
   {
+    "title": "INFO 356: Bridge Mental Health App",
+    "category": "AI",
+    "featured": false,
+    "image": "/images/portfolio/info356-bridge.jpg",
+    "imageAlt": "Three Bridge app screens: the Support tab, the handoff sheet, and the next-morning memory review",
+    "tech": ["Interaction Design", "Design Ethics", "JavaScript", "Prototyping"],
+    "description": "Team prototype of an AI mental health support app with a real person one tap away. After a partner team's critique, we redesigned Human Handoff and Memory You Control across 23 screens.",
+    "github": "https://github.com/JosephDavisC/info356-bridge",
+    "demo": "https://josephdavisc.github.io/info356-bridge/",
+    "demoLabel": "Prototype"
+  },
+  {
     "title": "DevNet SQL Manager",
     "category": "Web",
     "featured": false,

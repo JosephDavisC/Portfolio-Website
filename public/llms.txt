@@ -106,6 +106,7 @@ Coverage of Joseph's work, written by others:
 - [INFO 200 Transfer Evaluation System](https://info200.joechamdani.cloud): The class prototype that seeded the hackathon tool (a separate project).
 - [INFO 340 Project](https://info340.joechamdani.com): UW Informatics INFO 340 course project.
 - [INFO 380 Project](https://info380.joechamdani.com): UW Informatics INFO 380 course project.
+- [INFO 356 Bridge Mental Health App](https://josephdavisc.github.io/info356-bridge/): Team prototype of an AI mental health support app with a real person one tap away, redesigned after a partner team's critique. Code: https://github.com/JosephDavisC/info356-bridge
 
 ## Source of truth
 
