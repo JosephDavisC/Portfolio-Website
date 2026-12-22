@@ -114,8 +114,9 @@ async function createClient() {
     user: config.user,
     password: config.password,
     port: config.port || 21,
-    secure: config.secure || false,
-    secureOptions: { rejectUnauthorized: false }
+    // Hostinger only accepts encrypted FTP from 6 Jan 2027. Its certificate is for *.hstgr.io, so check that name.
+    secure: true,
+    secureOptions: { servername: 'ftp.hstgr.io' }
   });
 
   client.ftp.socket.setKeepAlive(true);
