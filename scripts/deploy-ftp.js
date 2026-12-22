@@ -59,6 +59,7 @@ function getAllFiles(dir, baseDir = dir) {
   let files = [];
   const entries = fs.readdirSync(dir);
   for (const entry of entries) {
+    if (entry === '.DS_Store') continue; // Finder metadata lists folder names, never upload it
     const fullPath = path.join(dir, entry);
     const relativePath = path.relative(baseDir, fullPath).replace(/\\/g, '/');
     const stat = fs.statSync(fullPath);
