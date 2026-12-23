@@ -29,7 +29,7 @@ try {
   process.exit(1);
 }
 
-// The password lives in 1Password (op:// pointer in ftp-config.json); fetch it now (Touch ID once per session).
+// Resolve the password if the config holds a reference
 if (String(config.password).startsWith('op://')) {
   config.password = execFileSync('op', ['read', '-n', config.password], { encoding: 'utf8' });
 }
@@ -114,7 +114,6 @@ async function createClient() {
     user: config.user,
     password: config.password,
     port: config.port || 21,
-    // Hostinger only accepts encrypted FTP from 6 Jan 2027. Its certificate is for *.hstgr.io, so check that name.
     secure: true,
     secureOptions: { servername: 'ftp.hstgr.io' }
   });
@@ -234,7 +233,7 @@ async function deploy() {
           try { client.close(); } catch (e) {}
           client = await createClient();
 
-          // Try to remove the temp file that Hostinger leaves behind
+          // Try to remove the temp file left behind
           const dir = path.dirname(file.relativePath);
           const tempFile = dir === '.'
             ? `.in.${filename}.`
