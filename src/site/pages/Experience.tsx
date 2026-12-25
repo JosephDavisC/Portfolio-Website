@@ -4,6 +4,7 @@ import milestones from '@/data/milestones.json';
 import { COMPANIES, when } from '../extras';
 import { addJoe, pokeJoe, type Pose } from '../joe';
 import { A } from '../links';
+import { Mark } from '../Mark';
 import { Bye, EmailButton, JoeFrame, LINKEDIN, Live, Page, Pic, RESUME, Viewer, zoom } from '../parts';
 import { Filters, listPicture, Peek, Row, runRows, type RowData } from '../rows';
 import { isCalm, useScript } from '../scope';
@@ -444,7 +445,10 @@ export default function Experience() {
         <Bye>
           <EmailButton />
           <A href={RESUME}>Read my resume</A>
-          <A href={LINKEDIN}>LinkedIn</A>
+          <A href={LINKEDIN}>
+            <Mark of="linkedin" />
+            LinkedIn
+          </A>
           <A href="/projects/">See my projects</A>
         </Bye>
       </Page>

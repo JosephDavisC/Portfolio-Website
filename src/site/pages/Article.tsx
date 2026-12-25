@@ -9,6 +9,7 @@ import * as SslRenewal from '../articles/SslRenewal';
 import { ARTICLES } from '../extras';
 import { addJoe } from '../joe';
 import { A } from '../links';
+import { Mark } from '../Mark';
 import { Bye, JoeFrame, MiniJoe, Page, UpNext, Viewer } from '../parts';
 import { has, isCalm, useScript } from '../scope';
 import { cover } from './Blog';
@@ -41,6 +42,7 @@ function CopyLink({ url, onCopy }: { url: string; onCopy: () => void }) {
       onClick={copy}
       style={{ textDecoration: 'underline', textUnderlineOffset: '.22em', textDecorationThickness: '1px', fontWeight: 500 }}
     >
+      <Mark of={text === 'Copied' ? 'done' : 'link'} />
       {text}
     </button>
   );
@@ -144,6 +146,7 @@ function Story({ id }: { id: string }) {
               <p className="links">
                 <CopyLink url={url} onCopy={() => share('copy')} />
                 <A href={`https://www.linkedin.com/sharing/share-offsite/?url=${url}`} onClick={() => share('linkedin')}>
+                  <Mark of="linkedin" />
                   Share on LinkedIn
                 </A>
                 <A here href="/blog/">All stories</A>

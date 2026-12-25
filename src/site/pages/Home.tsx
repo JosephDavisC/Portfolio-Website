@@ -1,6 +1,7 @@
 import { Fragment, useState, type CSSProperties } from 'react';
 import articles from '@/data/articles.json';
 import { A } from '../links';
+import { Mark } from '../Mark';
 import { JoeFrame, Page, Social, Viewer } from '../parts';
 import { useScript } from '../scope';
 import { Court } from './Court';
@@ -663,9 +664,11 @@ export default function Home() {
             </button>
             <A href="mailto:joseph@joechamdani.com">joseph@joechamdani.com</A>
             <A data-b="" href="https://www.linkedin.com/in/joseph-chamdani">
+              <Mark of="linkedin" />
               LinkedIn
             </A>
             <A data-b="" href="https://github.com/JosephDavisC">
+              <Mark of="github" />
               GitHub
             </A>
             <A data-b="" href="https://www.instagram.com/joebuildthings/">

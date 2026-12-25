@@ -4,6 +4,7 @@ import { useLocation } from 'react-router';
 import { useTheme } from '@/contexts/ThemeContext';
 import { addJoe, pokeJoe, type JoeView, type Pose } from './joe';
 import { A } from './links';
+import { Mark } from './Mark';
 import pictures from './pictures.json';
 import { useScript } from './scope';
 
@@ -182,7 +183,10 @@ export function Bye({ title = 'Want to build something?', children }: { title?: 
           <>
             <EmailButton />
             <A href={RESUME}>Read my resume</A>
-            <A href={LINKEDIN}>LinkedIn</A>
+            <A href={LINKEDIN}>
+              <Mark of="linkedin" />
+              LinkedIn
+            </A>
           </>
         )}
       </section>

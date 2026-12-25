@@ -2,6 +2,7 @@ import projects from '@/data/projects.json';
 import { PROJECTS } from '../extras';
 import { addJoe, pokeJoe, type Pose } from '../joe';
 import { A } from '../links';
+import { Mark } from '../Mark';
 import { Bye, EmailButton, JoeFrame, LINKEDIN, Live, Page } from '../parts';
 import { Filters, listPicture, Peek, Row, runRows, type RowData } from '../rows';
 import { isCalm, useScript } from '../scope';
@@ -175,8 +176,14 @@ export default function Projects() {
         </ul>
         <Bye>
           <EmailButton />
-          <A href={LINKEDIN}>LinkedIn</A>
-          <A href="https://github.com/JosephDavisC">GitHub</A>
+          <A href={LINKEDIN}>
+            <Mark of="linkedin" />
+            LinkedIn
+          </A>
+          <A href="https://github.com/JosephDavisC">
+            <Mark of="github" />
+            GitHub
+          </A>
           <A here href="/">Back to the start</A>
         </Bye>
       </Page>

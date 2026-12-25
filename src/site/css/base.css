@@ -79,6 +79,8 @@ html{overflow-x:clip;scroll-behavior:smooth;cursor:url(/cursors/jo-normal-32.png
 :where(.site) :is(.more,.panel) .links>a:first-child{background-color:var(--fill);border-color:var(--fill)!important;color:var(--fillink)!important}
 :where(.site) :is(.cta,.bye,.more .links,.panel .links,header .links,.prose>.links)>:is(a,button):active{transform:scale(.96)}
 @media(hover:hover){:where(.site) :is(:is(.cta,.bye,.more .links,.panel .links,header .links,.prose>.links)>:is(a,button):not(.btn),a[data-b]):hover{border-color:var(--flood);color:var(--flooded)}}
+/* Logos in front of button words */
+:where(.site) .btnlogo{width:1.1em;height:1.1em;flex:none;margin-right:.55em;vertical-align:-.17em}
 /* Pointing at a button fills it with ink from the left */
 :where(.site) :is(.btn,:is(.cta,.bye,.more .links,.panel .links,header .links,.prose>.links)>:is(a,button),a[data-b]){--flood:var(--ink);--flooded:var(--bg);background-image:linear-gradient(var(--flood),var(--flood));background-size:0 100%;background-repeat:no-repeat;background-origin:border-box;transition:background-size .35s var(--ease),border-color .2s,color .2s,transform .15s}
 :where(.site) .panel .links>a{--flood:#fff;--flooded:#0d1422}

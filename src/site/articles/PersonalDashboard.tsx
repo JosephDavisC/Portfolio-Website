@@ -1,4 +1,5 @@
 import { A } from '../links';
+import { Mark } from '../Mark';
 import { Photo } from '../parts';
 
 export const headings: [id: string, title: string][] = [
@@ -26,6 +27,7 @@ export default function PersonalDashboard() {
       </aside>
       <p className="links">
         <A className="btn" href="https://github.com/JosephDavisC/Personal-Dashboard">
+          <Mark of="github" />
           View on GitHub
         </A>
         <A href="https://dashboard-demo.joechamdani.com">Try the live demo</A>
@@ -295,6 +297,7 @@ export default function PersonalDashboard() {
       </p>
       <p className="links">
         <A className="btn" href="https://github.com/JosephDavisC/Personal-Dashboard">
+          <Mark of="github" />
           View on GitHub
         </A>
         <A href="https://dashboard-demo.joechamdani.com">Try the live demo</A>
