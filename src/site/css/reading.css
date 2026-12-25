@@ -16,7 +16,7 @@
 
 /* Article */
 :where(.s-page) .read{display:grid;grid-template-columns:clamp(190px,18vw,270px) minmax(0,1fr);gap:clamp(28px,5vw,96px);padding-top:clamp(36px,4.4vw,70px)}
-:where(.s-page) .rail{display:block;height:auto;position:sticky;top:clamp(30px,12vh,110px);align-self:start;padding-left:78px;min-height:240px}
+:where(.s-page) .rail{display:block;height:auto;position:sticky;top:clamp(calc(var(--menu) + 20px),12vh,130px);align-self:start;padding-left:78px;min-height:240px}
 :where(.s-page) .rail::before{content:"";position:absolute;left:32px;top:0;bottom:0;width:2px;background:var(--line)}
 :where(.s-page) .rail ol{list-style:none;padding:0}:where(.s-page) .rail a{display:block;padding:.42rem 0;text-decoration:none;line-height:1.25;color:var(--soft);font-size:1rem;transition:color .2s}:where(.s-page) .rail a[aria-current]{color:var(--ink);font-weight:600}:where(.s-page) .rail a:hover{color:var(--accent)}
 :where(.s-page) .rail .mj{position:absolute;left:0;top:-14px;width:66px;transition:transform .5s var(--ease);background:var(--bg);pointer-events:none}
@@ -24,7 +24,7 @@
 :where(.s-page) .prose{font-size:1.2rem;line-height:1.62;max-width:1000px}
 :where(.s-page) .prose>:is(p,ul,h2,h3,aside,pre,.dates,.links){max-width:35em}
 :where(.s-page) .prose>*+*{margin-top:1.35rem}
-:where(.s-page) .prose h2{font-size:clamp(1.9rem,3vw,2.9rem);margin-top:4.2rem;max-width:18em!important;scroll-margin-top:40px}:where(.s-page) .prose h3{font-size:1.55rem;letter-spacing:-.03em;margin-top:2.6rem;max-width:24em!important;scroll-margin-top:40px}:where(.s-page) .prose h2+*,:where(.s-page) .prose h3+*{margin-top:1rem}
+:where(.s-page) .prose h2{font-size:clamp(1.9rem,3vw,2.9rem);margin-top:4.2rem;max-width:18em!important;scroll-margin-top:24px}:where(.s-page) .prose h3{font-size:1.55rem;letter-spacing:-.03em;margin-top:2.6rem;max-width:24em!important;scroll-margin-top:24px}:where(.s-page) .prose h2+*,:where(.s-page) .prose h3+*{margin-top:1rem}
 :where(.s-page) .prose>h2:first-child{margin-top:0}
 :where(.s-page) .prose .short{border-top:2px solid var(--ink);border-bottom:1px solid var(--line);padding:1.1rem 0 1.3rem}:where(.s-page) .prose .short p:first-child{font-weight:600}:where(.s-page) .prose .short p+p{margin-top:.4rem;font-size:1.3rem;line-height:1.48;letter-spacing:-.01em}
 :where(.s-page) .prose :is(figure,.pair){margin-block:2.3rem}
@@ -73,7 +73,7 @@
 :where(.s-page) dialog{border:0;padding:0;background:none;max-width:none;max-height:none;width:100vw;height:100dvh;margin:0}:where(.s-page) dialog::backdrop{background:#0B101Be8}:where(.s-page) dialog[open]{display:grid;place-items:center}:where(.s-page) dialog img{max-width:min(94vw,1500px);max-height:84dvh;width:auto;height:auto;border-radius:6px;background:#fff}:where(.s-page) dialog>div{width:100vw}:where(.s-page) dialog img{display:block;margin-inline:auto}:where(.s-page) dialog p{color:#F3F6FB;text-align:center;margin-top:.9rem;padding-inline:20px}:where(.s-page) dialog button.x{position:fixed;right:18px;top:16px;color:#F3F6FB;font-weight:600;padding:.7rem 1rem;border:1.5px solid #A9B4C6;border-radius:5px;background:#0B101B}
 @media(max-width:860px){
  :where(.s-page) .head{grid-template-columns:minmax(0,1fr);gap:0}:where(.s-page) .head>.mj{display:none}:where(.s-page) .head.keep{grid-template-columns:minmax(0,1fr) 104px}:where(.s-page) .head.keep>.mj{display:block;align-self:start}:where(.s-page) .mark{width:64px;height:64px;border-radius:10px}:where(.s-page) h1{font-size:clamp(2.25rem,10.4vw,5rem)}
- :where(.s-page) .read{display:block}:where(.s-page) .rail{display:none}:where(.s-page) #line{display:block;position:fixed;left:0;top:0;height:4px;width:100%;transform-origin:0 0;transform:scaleX(0);background:var(--fill);z-index:8}
+ :where(.s-page) .read{display:block}:where(.s-page) .rail{display:none}:where(.s-page) #line{display:block;position:fixed;left:0;top:0;height:4px;width:100%;transform-origin:0 0;transform:scaleX(0);background:var(--fill);z-index:1001}
  :where(.s-page) .prose{font-size:1.1rem;line-height:1.58}:where(.s-page) .prose .short p+p{font-size:1.15rem}:where(.s-page) .prose h2{margin-top:3.2rem}
  :where(.s-page) .lead{grid-template-columns:minmax(0,1fr)}:where(.s-page) .posts{display:block;margin-top:52px}:where(.s-page) .posts li+li{margin-top:44px}
  :where(.s-page) .two,:where(.s-page) .item,:where(.s-page) .cert,:where(.s-page) .side2{grid-template-columns:minmax(0,1fr)}:where(.s-page) .cert{gap:26px}:where(.s-page) .two{gap:38px}

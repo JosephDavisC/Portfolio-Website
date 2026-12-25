@@ -59,11 +59,11 @@
 
 /* journey: scrolls sideways while Mini Joe walks */
 :where(.s-home) .trip{height:300vh;position:relative;--joe:clamp(104px,21vh,200px)}
-:where(.s-home) .trip .pin{position:sticky;top:0;height:100vh;overflow:clip;display:flex;flex-direction:column;justify-content:center;gap:2.4vh;padding-bottom:calc(var(--joe) + 46px)}
+:where(.s-home) .trip .pin{position:sticky;top:0;height:100vh;overflow:clip;display:flex;flex-direction:column;justify-content:center;gap:2.4vh;padding-block:var(--menu) calc(var(--joe) + 46px)}
 :where(.s-home) .trip .head{display:flex;flex-wrap:wrap;align-items:baseline;gap:.4rem 2rem}:where(.s-home) .trip .head h2{font-size:clamp(2.3rem,min(5.4vw,9vh),5rem)}
 :where(.s-home) .track{display:flex;gap:clamp(36px,5vw,84px);align-items:center;width:max-content;will-change:transform;padding-inline:var(--pad) 12vw}
 :where(.s-home) .track figure{flex:none}
-:where(.s-home) .track figure img{height:37vh;width:auto;object-fit:cover;border-radius:5px}
+:where(.s-home) .track figure img{height:min(37vh,calc(100vh - var(--menu) - var(--joe) - 252px));width:auto;object-fit:cover;border-radius:5px}
 :where(.s-home) .track figure:nth-child(odd){margin-top:4vh}:where(.s-home) .track figure:nth-child(even){margin-top:-1vh}
 :where(.s-home) .track figcaption{margin-top:.9rem;max-width:23em;line-height:1.35}
 :where(.s-home) .track figcaption b{display:block;font-size:1.45rem;letter-spacing:-.03em;font-weight:600;line-height:1.15}
@@ -71,7 +71,7 @@
 :where(.s-home) .road{position:absolute;left:0;right:0;bottom:44px;height:2px;background:var(--line)}
 :where(.s-home) .road i{position:absolute;inset:0;background:var(--accent);transform-origin:0 0;transform:scaleX(0)}
 :where(.s-home) .road .mj{position:absolute;bottom:-3px;left:0;width:var(--joe);will-change:transform}
-:where(.s-home) .road span{position:absolute;top:10px;font-size:1rem;color:var(--soft)}:where(.s-home) .road span:last-child{right:var(--pad)}:where(.s-home) .road span:nth-of-type(1){left:var(--pad)}
+:where(.s-home) .road span{position:absolute;top:10px;font-size:1rem;color:var(--soft)}:where(.s-home) .road span:last-child{right:max(var(--pad),88px)}:where(.s-home) .road span:nth-of-type(1){left:var(--pad)}
 
 /* pile */
 :where(.s-home) .off{padding-top:clamp(90px,11vw,170px);display:grid;grid-template-columns:4fr 8fr;gap:clamp(24px,4vw,70px);align-items:center}
@@ -144,7 +144,7 @@
  :where(.s-home) #peek{display:none}:where(.s-home) .end .in{padding-right:0}:where(.s-home) .end .joe{width:clamp(180px,50vw,250px);right:4px}:where(.s-home) .end .hint{right:auto;left:var(--pad);bottom:76px}:where(.s-home) .end footer{margin-top:clamp(150px,42vw,215px)}
 }
 @media(max-width:860px),(max-height:559px){
- :where(.s-home) .trip{height:auto!important}:where(.s-home) .trip .pin{position:static;height:auto;display:block;padding-bottom:0}
+ :where(.s-home) .trip{height:auto!important}:where(.s-home) .trip .pin{position:static;height:auto;display:block;padding-block:0}
  :where(.s-home) .trip .head h2{font-size:clamp(2.1rem,10vw,3.6rem)}:where(.s-home) .track{width:auto;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;scroll-snap-type:x proximity;gap:18px;align-items:flex-start;scroll-padding:var(--pad);padding-inline:var(--pad);margin-top:1.6rem;will-change:auto}
  :where(.s-home) .track figure,:where(.s-home) .track figure:nth-child(n){margin-top:0;scroll-snap-align:start;width:min(76vw,360px)}
  :where(.s-home) .track figure img{height:min(66vw,310px);width:100%;object-position:50% 25%}:where(.s-home) .score{font-size:min(17vw,82px);height:min(66vw,310px);display:flex;align-items:center}

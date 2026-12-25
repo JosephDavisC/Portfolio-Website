@@ -24,9 +24,12 @@ html:not(.dark) .to-light,.dark .to-dark{display:none!important}
 .site{--bg:#F9F7F2;--ink:#3D2B1F;--soft:#6B5A4E;--line:#D5CCBE;--accent:#2F7A0E;--fill:#4CBB17;--fillink:#1E150F;--ease:cubic-bezier(.2,.8,.2,1);--pad:max(clamp(20px,4.5vw,72px),calc((100vw - 1640px)/2))}
 .dark .site{--bg:#141B2D;--ink:#F3F6FB;--soft:#A9B4C6;--line:#303C55;--accent:#60A5FA;--fill:#60A5FA;--fillink:#0F1520}
 :where(.site) *{box-sizing:border-box;margin:0}
+html:has(.site){--menu:76px;scroll-padding-top:var(--menu)}@media(max-width:860px){html:has(.site){--menu:66px}}
+/* A phone on its side is too short to give the menu a permanent place */
+@media(max-height:480px){html:has(.site){--menu:0px}:where(.site) .menu.menu{position:static}}
 html{overflow-x:clip;scroll-behavior:smooth;cursor:url(/cursors/jo-normal-32.png) 8 8,auto}
 :where(.site) :is(a,button,[role=button],[role=button] *){cursor:url(/cursors/jo-thumb-32.png) 8 8,pointer}
-.site{background:var(--bg);color:var(--ink);font:400 18px/1.5 "Host Grotesk","HG Fallback",system-ui,sans-serif;transition:background-color .5s,color .5s;overflow-x:clip}
+.site{isolation:isolate;background:var(--bg);color:var(--ink);font:400 18px/1.5 "Host Grotesk","HG Fallback",system-ui,sans-serif;transition:background-color .5s,color .5s;overflow-x:clip}
 :where(.site) img,:where(.site) video{display:block;height:auto}:where(.site) a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:1px}:where(.site) a:hover{color:var(--accent)}
 :where(.site) button{font:inherit;color:inherit;background:none;border:0;padding:0}
 :where(.site) :focus-visible{outline:3px solid var(--accent);outline-offset:4px}
@@ -40,7 +43,12 @@ html{overflow-x:clip;scroll-behavior:smooth;cursor:url(/cursors/jo-normal-32.png
 :where(.site) nav{display:flex;align-items:center;gap:1.6rem;height:76px;font-weight:500}
 :where(.site) nav img{width:42px;border-radius:9px}:where(.site) nav a{text-decoration:none;padding-block:.6rem}:where(.site) nav .name{display:flex;align-items:center;gap:.8rem;font-weight:600;margin-right:auto}
 
-:where(.site) .skip{position:absolute;left:12px;top:-80px;z-index:99;background:var(--ink);color:var(--bg);padding:.7rem 1.1rem;border-radius:5px;font-weight:600;text-decoration:none}:where(.site) .skip:focus{top:12px}:where(.site) main:focus{outline:none}
+:where(.site) .menu{position:sticky;top:0;z-index:1000;background:var(--bg);box-shadow:0 1.5px 0 transparent;transition:background-color .5s,box-shadow .2s}:where(.site) .menu.moved{box-shadow:0 1.5px 0 var(--line)}
+:where(.site) .totop{position:fixed;right:1rem;bottom:calc(1rem + 60px + env(safe-area-inset-bottom));z-index:1000;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--bg);border:2px solid var(--ink);visibility:hidden;opacity:0;transform:translateY(10px);transition:opacity .2s,transform .2s,visibility .2s,border-color .2s,color .2s}
+:where(.site) .totop.on{visibility:visible;opacity:1;transform:none}:where(.site) .totop.on:active{transform:scale(.94)}.dark :where(.site) .totop{border-color:var(--soft)}
+:where(.site) .totop svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+@media(hover:hover){:where(.site) .totop:hover{border-color:var(--accent);color:var(--accent)}}@media(min-width:768px){:where(.site) .totop{right:1.5rem}}@media print{:where(.site) .totop{display:none}:where(.site) .menu{position:static}}
+:where(.site) .skip{position:absolute;left:12px;top:-80px;z-index:1001;background:var(--ink);color:var(--bg);padding:.7rem 1.1rem;border-radius:5px;font-weight:600;text-decoration:none}:where(.site) .skip:focus{top:12px}:where(.site) main:focus{outline:none}
 
 /* Mini Joe: a still picture until the 3D version is ready */
 :where(.site) .mj{position:relative;display:block;aspect-ratio:1;touch-action:pan-y}:where(.site) .mj img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 100%}:where(.site) .mj canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0}

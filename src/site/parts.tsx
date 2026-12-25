@@ -41,12 +41,43 @@ function ThemeButton() {
   );
 }
 
+/** True once the page has scrolled further than `far` screens. */
+function useScrolled(far: number) {
+  const [past, setPast] = useState(false);
+  useEffect(() => {
+    const check = () => setPast(scrollY > innerHeight * far);
+    check();
+    addEventListener('scroll', check, { passive: true });
+    return () => removeEventListener('scroll', check);
+  }, [far]);
+  return past;
+}
+
+/** Back to the top. Sits right above the chat button. */
+function Up() {
+  const show = useScrolled(0.8);
+  const go = () => {
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    scrollTo({ top: 0, behavior: calm ? 'instant' : 'smooth' });
+    // The button is about to hide, so keyboard users continue from the top
+    document.querySelector<HTMLElement>('.site .menu .name')?.focus({ preventScroll: true });
+  };
+  return (
+    <button className={show ? 'totop on' : 'totop'} aria-label="Back to top" title="Back to top" onClick={go}>
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 19V5M5.5 11.5 12 5l6.5 6.5" />
+      </svg>
+    </button>
+  );
+}
+
 function Nav() {
+  const moved = useScrolled(0.01);
   const { pathname } = useLocation();
   // Certificates live on the Roles page
   const section = pathname.replace('/credential/', '/experience/');
   return (
-    <nav className="pad" aria-label="Main">
+    <nav className={moved ? 'menu pad moved' : 'menu pad'} aria-label="Main">
       <A here className="name" href="/" aria-label="Joseph Davis Chamdani, home">
         <img width={640} height={640} decoding="async" src="/Logo_Joseph.webp" alt="" />
         <span>Joseph Davis Chamdani</span>
@@ -75,6 +106,7 @@ export function Page({ look, children, after }: { look: string; children: ReactN
         Opens in a new tab
       </span>
       {after}
+      <Up />
     </div>
   );
 }

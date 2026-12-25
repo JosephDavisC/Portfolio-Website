@@ -72,3 +72,6 @@ public/Logo_Joseph_Square.png
 # Private page (personal, deployed via FTP only, never public on GitHub)
 public/owe/
 public/api/owe-config.php
+
+# Server-side mail handler, kept out of the repo
+public/api/contact.php

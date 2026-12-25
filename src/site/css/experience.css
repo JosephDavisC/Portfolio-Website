@@ -4,7 +4,7 @@
 :where(.s-experience) .page{display:grid;grid-template-columns:minmax(0,1fr) clamp(200px,20vw,300px);column-gap:clamp(28px,5vw,90px);padding-top:clamp(28px,5vw,72px)}
 :where(.s-experience) .page .intro{margin-top:1.2rem;max-width:34em;font-size:1.15rem}
 :where(.s-experience) .list{padding:0}
-:where(.s-experience) .side{grid-area:1/2/3/3}:where(.s-experience) .side>div{position:sticky;top:max(24px,calc(50vh - 260px))}
+:where(.s-experience) .side{grid-area:1/2/3/3}:where(.s-experience) .side>div{position:sticky;top:max(calc(var(--menu) + 20px),calc(50vh - 260px))}
 :where(.s-experience) .year{font-weight:700;font-size:clamp(4rem,7.6vw,7.2rem);letter-spacing:-.06em;line-height:.9;font-variant-numeric:tabular-nums}
 :where(.s-experience) .where{font-size:1.15rem;margin-top:.6rem}:where(.s-experience) .side .mj{width:100%;margin-top:1.4rem}
 :where(.s-experience) .more .in{align-items:start}:where(.s-experience) .more ul{padding-left:1.1em;list-style:disc}:where(.s-experience) .more ul li{margin-top:.5rem;line-height:1.42}:where(.s-experience) .more ul li:first-child{margin-top:0}:where(.s-experience) .more h3{font-size:1.2rem;letter-spacing:-.02em;margin:0 0 .6rem}:where(.s-experience) .more ul+h3{margin-top:1.3rem}

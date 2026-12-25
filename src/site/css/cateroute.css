@@ -26,7 +26,7 @@
 :where(.s-cateroute) .steps{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,90px);margin-top:1rem}
 :where(.s-cateroute) .steps ol{list-style:none;padding:0}:where(.s-cateroute) .steps li{min-height:62vh;display:flex;flex-direction:column;justify-content:center;opacity:.9;transition:opacity .3s}:where(.s-cateroute) .steps li.on{opacity:1}
 :where(.s-cateroute) .steps h3{font-size:clamp(1.7rem,2.9vw,2.9rem)}:where(.s-cateroute) .steps li p{margin-top:.8rem;max-width:27em;font-size:1.1rem}:where(.s-cateroute) .steps li img{display:none}
-:where(.s-cateroute) .look{position:sticky;top:calc(50vh - min(38vh,21vw));height:min(76vh,42vw);border-radius:6px;overflow:hidden;background:#EFE6D6}
+:where(.s-cateroute) .look{position:sticky;top:max(calc(var(--menu) + 12px),calc(50vh - min(38vh,21vw)));height:min(76vh,42vw);border-radius:6px;overflow:hidden;background:#EFE6D6}
 :where(.s-cateroute) .look img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s}:where(.s-cateroute) .look img.on{opacity:1}
 :where(.s-cateroute) .did{padding-top:clamp(80px,10vw,160px)}
 :where(.s-cateroute) .did dl{margin-top:1.8rem}:where(.s-cateroute) .did dl>div{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:.5rem clamp(24px,5vw,90px);padding:1.7rem 0;border-top:1px solid var(--line)}
