@@ -201,7 +201,7 @@ export const EmailButton = ({ plain }: { plain?: boolean }) => (
 export function UpNext(p: { href: string; kind: string; title: string; image: Picture; action: string }) {
   return (
     <A here className="upnext" href={p.href}>
-      <img src={p.image.src} width={p.image.width} height={p.image.height} alt="" loading="lazy" decoding="async" />
+      <img key={p.image.src} src={p.image.src} width={p.image.width} height={p.image.height} alt="" loading="lazy" decoding="async" />
       <span className="in">
         <span className="soft">{p.kind}</span>
         <b>{p.title}</b>
