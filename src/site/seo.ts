@@ -10,7 +10,7 @@ import { uploadDateTime } from '@/lib/episodes';
 
 export const SITE = 'https://joechamdani.com';
 /** The share picture of a page: 1200x630, one of its own. */
-const card = (name: string) => `${SITE}/images/share/${name}.jpg`;
+const card = (name: string) => `${SITE}/images/share/${name}-2.jpg`;
 const ME = { '@type': 'Person', '@id': `${SITE}/#joseph`, name: 'Joseph Davis Chamdani', url: `${SITE}/` };
 const SCHEMA = { '@context': 'https://schema.org' };
 

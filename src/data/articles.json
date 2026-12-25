@@ -23,7 +23,7 @@
     "location": "Seattle, WA",
     "description": "My server renewed its own certificates every night for months. Then an alert said three sites were about to expire, and my confident answer was wrong.",
     "preview": "My VPS renewed its own certificates every night for months. Then one alert told me three sites were about to expire, and the answer I was confident about turned out to be wrong.",
-    "ogImage": "images/share/ssl-renewal-quietly-died.jpg",
+    "ogImage": "images/share/ssl-renewal-quietly-died-2.jpg",
     "thumbnail": "article_media/ssl-renewal-quietly-died/uptime-history.webp",
     "thumbnailFit": "contain",
     "thumbnailBg": "#121826",
@@ -54,7 +54,7 @@
     "published": "2025-11-01",
     "location": "Seattle, WA",
     "preview": "How I moved from Indonesia to Seattle at 15, skipped two years of high school, and made it to the University of Washington as a junior in Informatics.",
-    "ogImage": "images/share/my-journey.jpg",
+    "ogImage": "images/share/my-journey-2.jpg",
     "thumbnail": "article_media/journey/Graduation_Peace.webp",
     "tags": ["Personal", "Education", "Journey"],
     "hasFullArticle": true
@@ -86,7 +86,7 @@
     "description": "After helping organize and launch BC Hacks 2024, I was invited to give a lecture at Bellevue College about how to run a successful hackathon.",
     "location": "Bellevue College",
     "preview": "After helping organize and launch BC Hacks 2024, I was invited to give a lecture at Bellevue College about how to run a successful hackathon. This session was specially arranged for a group of 20+ Korean exchange students visiting from Korea.",
-    "ogImage": "images/share/bc-hacks-2024.jpg",
+    "ogImage": "images/share/bc-hacks-2024-2.jpg",
     "thumbnail": "media/BCHACKS_Thumbnail.webp",
     "externalLinks": [
       {
