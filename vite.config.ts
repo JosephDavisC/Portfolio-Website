@@ -34,12 +34,21 @@ export default defineConfig(({ mode }) => ({
     // Generate smaller sourcemaps for production
     sourcemap: false,
     rollupOptions: {
+      // zod 4 ships @__PURE__ inside comments Rollup can't place; harmless, so skip that one warning
+      onwarn(warning, warn) {
+        if (warning.code === 'INVALID_ANNOTATION' && warning.id?.includes('/node_modules/zod/')) return;
+        warn(warning);
+      },
       output: {
-        manualChunks: {
-          'vendor-react': ['react', 'react-dom', 'react-router'],
-          'vendor-ui': ['framer-motion', '@radix-ui/react-dialog', '@radix-ui/react-tooltip', '@radix-ui/react-tabs'],
-          'vendor-utils': ['date-fns', 'clsx', 'tailwind-merge'],
-          'vendor-icons': ['lucide-react'],
+        // By package folder, so React itself never ends up inside the animation chunk
+        manualChunks(id) {
+          if (id.includes('commonjsHelpers') || id.includes('vite/preload-helper')) return 'vendor-react';
+          const pkg = id.split('node_modules/').pop()?.match(/^(@[^/]+\/[^/]+|[^/]+)/)?.[0];
+          if (!pkg || !id.includes('node_modules/')) return;
+          if (['react', 'react-dom', 'scheduler', 'react-router'].includes(pkg)) return 'vendor-react';
+          if (['framer-motion', 'motion-dom', 'motion-utils'].includes(pkg) || pkg.startsWith('@radix-ui/')) return 'vendor-ui';
+          if (['date-fns', 'clsx', 'tailwind-merge'].includes(pkg)) return 'vendor-utils';
+          if (pkg === 'lucide-react') return 'vendor-icons';
         },
       },
     },

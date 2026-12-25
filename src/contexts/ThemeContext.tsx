@@ -17,9 +17,11 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [theme, setThemeState] = useState<Theme>(() => {
     // Check localStorage first
     if (typeof window !== "undefined") {
-      const stored = localStorage.getItem(THEME_KEY) as Theme | null;
-      if (stored === "light" || stored === "dark") {
-        return stored;
+      try {
+        const stored = localStorage.getItem(THEME_KEY);
+        if (stored === "light" || stored === "dark") return stored;
+      } catch {
+        // storage is blocked: use the default
       }
     }
     // Default is light regardless of system preference; visitors can
@@ -29,7 +31,11 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     document.documentElement.classList.toggle("dark", theme === "dark");
-    localStorage.setItem(THEME_KEY, theme);
+    try {
+      localStorage.setItem(THEME_KEY, theme);
+    } catch {
+      // storage is blocked: the choice lasts for this visit
+    }
   }, [theme]);
 
   // Switch in one composited step instead of fading every element's colours, which

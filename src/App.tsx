@@ -1,66 +1,82 @@
-import React, { Suspense } from "react";
-import { Toaster } from "@/components/ui/toaster";
-import { Toaster as Sonner } from "@/components/ui/sonner";
-import { TooltipProvider } from "@/components/ui/tooltip";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route } from "react-router";
-import { HelmetProvider } from "react-helmet-async";
-import { ThemeProvider } from "@/contexts/ThemeContext";
-import ScrollProgress from "@/components/shared/ScrollProgress";
-import RouteProgress from "@/components/shared/RouteProgress";
-import ScrollToTop from "@/components/shared/ScrollToTop";
-import ScrollUpButton from "@/components/shared/ScrollUpButton";
-import EasterEggs from "@/components/shared/EasterEggs";
+import { lazy, Suspense, useEffect, useState, type ComponentType } from 'react';
+import { Route, Routes, useLocation } from 'react-router';
+import { ThemeProvider } from '@/contexts/ThemeContext';
+import { Head, Progress, ScrollManager } from './site/navigation';
+import { Safety } from './site/Safety';
+import { routes } from './site/routes';
+import './site/css/all.css';
 
-// Eagerly load the main landing page for fast initial load
-import Index from "./pages/Index";
+interface Private {
+  routes: { path: string; Page: ComponentType }[];
+  Chat: ComponentType | null;
+}
+// This file is not in the repository. Without it, the site simply has no chat button.
+const extra = Object.values(import.meta.glob<Private>('./private.tsx', { eager: true }))[0];
 
-// Lazy load non-critical pages to reduce initial bundle size
-const NotFound = React.lazy(() => import("./pages/NotFound"));
-const CredentialPage = React.lazy(() => import("./pages/CredentialPage"));
-const ArticlePage = React.lazy(() => import("./pages/ArticlePage"));
-const ProjectsPage = React.lazy(() => import("./pages/ProjectsPage"));
-const SeoDocs = React.lazy(() => import("./pages/SeoDocs"));
-const InternshipPage = React.lazy(() => import("./pages/InternshipPage"));
+const LegacyShell = lazy(() => import('./legacy/LegacyShell'));
+const EasterEggs = lazy(() => import('./components/shared/EasterEggs'));
+const older = [{ path: '/seo-docs', Page: lazy(() => import('./pages/SeoDocs')) as ComponentType }, ...(extra?.routes ?? [])];
 
-// Loading fallback for lazy-loaded pages
-const PageLoader = () => (
-  <div className="min-h-screen flex items-center justify-center bg-paper dark:bg-[#141B2D]">
-    <div className="animate-pulse text-espresso/60 dark:text-slate-400 font-mono">Loading...</div>
-  </div>
-);
+/** The chat button and the hidden extras wait until the page is ready, so they never slow it down. */
+function Later() {
+  const [ready, setReady] = useState(false);
+  useEffect(() => {
+    let id = 0;
+    const idle = () => {
+      id = window.requestIdleCallback
+        ? requestIdleCallback(() => setReady(true), { timeout: 3000 })
+        : window.setTimeout(() => setReady(true), 1500);
+    };
+    if (document.readyState === 'complete') idle();
+    else addEventListener('load', idle, { once: true });
+    return () => {
+      removeEventListener('load', idle);
+      if (window.cancelIdleCallback) cancelIdleCallback(id);
+      else clearTimeout(id);
+    };
+  }, []);
+  if (!ready) return null;
+  const Chat = extra?.Chat;
+  return (
+    <Safety quiet>
+      <Suspense fallback={null}>
+        <LegacyShell>
+          <EasterEggs />
+          {Chat && <Chat />}
+        </LegacyShell>
+      </Suspense>
+    </Safety>
+  );
+}
 
-const queryClient = new QueryClient();
-
-const App = () => (
-  <HelmetProvider>
+export default function App() {
+  const { pathname } = useLocation();
+  return (
     <ThemeProvider>
-      <QueryClientProvider client={queryClient}>
-        <TooltipProvider>
-          <Toaster />
-          <Sonner />
-          <BrowserRouter>
-            <ScrollToTop />
-            <ScrollProgress />
-            <RouteProgress />
-
-            <Routes>
-              <Route path="/" element={<Index />} />
-              <Route path="/projects" element={<Suspense fallback={<PageLoader />}><ProjectsPage /></Suspense>} />
-              <Route path="/credential/:slug" element={<Suspense fallback={<PageLoader />}><CredentialPage /></Suspense>} />
-              <Route path="/blog/:slug" element={<Suspense fallback={<PageLoader />}><ArticlePage /></Suspense>} />
-              <Route path="/experience/:slug" element={<Suspense fallback={<PageLoader />}><InternshipPage /></Suspense>} />
-              <Route path="/seo-docs" element={<Suspense fallback={<PageLoader />}><SeoDocs /></Suspense>} />
-              <Route path="*" element={<Suspense fallback={<PageLoader />}><NotFound /></Suspense>} />
-            </Routes>
-
-            <ScrollUpButton />
-            <EasterEggs />
-          </BrowserRouter>
-        </TooltipProvider>
-      </QueryClientProvider>
+      <Progress />
+      <Head />
+      <Safety at={pathname}>
+        <Suspense fallback={null}>
+          <Routes>
+            {routes.map(({ path, Page }) => (
+              <Route key={path} path={path} element={<Page />} />
+            ))}
+            {older.map(({ path, Page }) => (
+              <Route
+                key={path}
+                path={path}
+                element={
+                  <LegacyShell>
+                    <Page />
+                  </LegacyShell>
+                }
+              />
+            ))}
+          </Routes>
+          <ScrollManager />
+        </Suspense>
+      </Safety>
+      <Later />
     </ThemeProvider>
-  </HelmetProvider>
-);
-
-export default App;
+  );
+}

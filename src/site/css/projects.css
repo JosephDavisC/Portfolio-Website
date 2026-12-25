@@ -1,0 +1,6 @@
+/* Projects */
+
+:where(.s-projects) .top{display:grid;grid-template-columns:minmax(0,1fr) clamp(170px,21vw,300px);gap:clamp(20px,4vw,70px);align-items:end;padding-top:clamp(28px,5vw,72px)}
+:where(.s-projects) h1{font-size:clamp(3.2rem,10.4vw,10rem);letter-spacing:-.055em;line-height:.9}
+:where(.s-projects) .top .sub{margin-top:1.4rem;max-width:34em;font-size:1.15rem}
+@media(max-width:860px){:where(.s-projects) .top{grid-template-columns:minmax(0,1fr) clamp(104px,30vw,190px);gap:12px;padding-top:22px}:where(.s-projects) h1{font-size:clamp(2.7rem,14.6vw,7rem)}}

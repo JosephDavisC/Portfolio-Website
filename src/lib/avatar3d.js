@@ -21,6 +21,9 @@ export function createAvatar(THREE, opts = {}) {
     white: clay('#FFFFFF', { roughness: 0.5 }),
     feature: clay(C.ink, { roughness: 0.6, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3 }),
     blush: clay(C.blush, { roughness: 0.9, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }),
+    eyeWhite: clay('#EEF7FC', { roughness: 0.4, clearcoat: 0.5, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }),
+    sweat: clay('#A9DDF7', { roughness: 0.3, clearcoat: 0.8 }),
+    mouth: clay('#8A4450', { roughness: 0.7, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }),
   };
   for (const [k, m] of Object.entries(M)) m.name = 'avatar-' + k;
 
@@ -65,6 +68,8 @@ export function createAvatar(THREE, opts = {}) {
     geo.computeVertexNormals();
     return mesh(geo, mat, 'fill');
   };
+  // a closed outline laid on the head, sitting just above a fill
+  const ring = (pts2d, r, lift = 0.01) => mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts2d.map(([x, y]) => onHead(x, y, lift).p), true), 64, r, 8, true), M.feature, 'ring');
   const ellipse = (cx, cy, rx, ry, n = 36) => Array.from({ length: n }, (_, i) => [cx + rx * Math.cos((i / n) * Math.PI * 2), cy + ry * Math.sin((i / n) * Math.PI * 2)]);
   const eye = (x, y, r) => {
     const g = new THREE.Group(); g.name = 'eye';
@@ -84,13 +89,32 @@ export function createAvatar(THREE, opts = {}) {
       // closed, upturned eyes like the coffee chibi
       for (const cx of [-EX, EX]) g.add(stroke(quad([cx - 0.09, EY - 0.02], [cx, EY + 0.08], [cx + 0.09, EY - 0.02]), 0.016));
       g.add(fill(quad([-0.12, -0.44], [0, -0.62], [0.12, -0.44]), M.feature));
+    } else if (expr === 'shock') {
+      // the 404 sticker: wide blank eyes, an open mouth and two sweat marks
+      for (const cx of [-EX, EX]) {
+        // a flattened dome, not a flat fill: a fill's chords would dip under the curved head
+        const { p, n } = onHead(cx, EY + 0.03, 0);
+        const w = mesh(new THREE.SphereGeometry(1, 32, 20), M.eyeWhite, 'eye-white'); w.scale.set(0.14, 0.16, 0.03);
+        w.position.copy(p); orient(w, n); g.add(w);
+        g.add(ring(ellipse(cx, EY + 0.03, 0.14, 0.16, 40), 0.014, 0.02));
+      }
+      const m = [[-0.07, -0.37], [0.07, -0.37], [0.12, -0.6], [-0.12, -0.6]];
+      // lifted clear of the head: a flat fill this wide would sag under the curve
+      g.add(fill(m, M.mouth, 0.016)); g.add(ring(m, 0.013, 0.02));
+      // a sweat drop on the temple, round at the bottom and pointed at the top
+      const { p: dp, n: dn } = onHead(0.76, -0.12, 0.03);
+      const drop = new THREE.Group(); drop.position.copy(dp); orient(drop, dn); drop.scale.setScalar(1.45); g.add(drop);
+      const ball = mesh(new THREE.SphereGeometry(0.065, 24, 16), M.sweat, 'sweat'); ball.scale.z = 0.6; drop.add(ball);
+      const tip = mesh(new THREE.CylinderGeometry(0, 0.058, 0.11, 24) /* a cone, but ConeGeometry is not in the site's three build */, M.sweat, 'sweat-tip'); tip.position.y = 0.075; tip.scale.z = 0.6; drop.add(tip);
     } else {
       for (const cx of [-EX, EX]) g.add(eye(cx, EY, ER));
       // calm closed-lip smile
       g.add(stroke(quad([-0.075, -0.47], [0, -0.52], [0.075, -0.47]), 0.013));
     }
     // soft brows, mostly tucked under the fringe
-    for (const s of [-1, 1]) g.add(stroke(quad([s * 0.2, 0.04], [s * 0.31, 0.075], [s * 0.42, 0.05]), 0.014));
+    for (const s of [-1, 1]) g.add(expr === 'shock'
+      ? stroke(quad([s * 0.22, 0.12], [s * 0.31, 0.135], [s * 0.4, 0.12]), 0.014)
+      : stroke(quad([s * 0.2, 0.04], [s * 0.31, 0.075], [s * 0.42, 0.05]), 0.014));
     // blush
     for (const s of [-1, 1]) {
       const { p, n } = onHead(s * 0.53, -0.36, -0.012);
@@ -102,6 +126,7 @@ export function createAvatar(THREE, opts = {}) {
   }
   faces.main = buildFace('main');
   faces.happy = buildFace('happy');
+  faces.shock = buildFace('shock');
 
   // ---- hair: a two-block cut with a 40/60 part ----
   // Two-block = short, close-cropped sides and back (the undercut), with a longer top
@@ -357,6 +382,17 @@ export function createAvatar(THREE, opts = {}) {
     cupG.userData.wisps = wisps;
   }
 
+  // ---- a clay question mark for the lost pose, like the 404 sticker's ----
+  M.orange = clay('#F7924A', { roughness: 0.8 }); M.orange.name = 'avatar-question';
+  const questionG = new THREE.Group(); questionG.name = 'question'; root.add(questionG);
+  {
+    const hook = [[-0.17, 0.2], [-0.12, 0.33], [0, 0.38], [0.13, 0.33], [0.17, 0.2], [0.1, 0.09], [0.02, 0.02], [0.02, -0.1]];
+    questionG.add(mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(hook.map(([x, y]) => new THREE.Vector3(x, y, 0))), 64, 0.075, 14, false), M.orange, 'question-hook'));
+    for (const [x, y] of [[-0.17, 0.2], [0.02, -0.1]]) { const c = mesh(new THREE.SphereGeometry(0.075, 16, 10), M.orange, 'question-cap'); c.position.set(x, y, 0); questionG.add(c); }
+    const dot = mesh(new THREE.SphereGeometry(0.09, 20, 14), M.orange, 'question-dot'); dot.position.set(0.02, -0.27, 0); questionG.add(dot);
+    questionG.position.set(-1.38, 1.62, 0.3); questionG.rotation.set(0, 0.3, 0.4); questionG.scale.setScalar(1.6);
+  }
+
   // contact shadow (kept out of the glb export)
   if (opts.shadow !== false && typeof document !== 'undefined') {
     const cv = document.createElement('canvas'); cv.width = cv.height = 128;
@@ -378,7 +414,7 @@ export function createAvatar(THREE, opts = {}) {
     happy: { lh: V(-0.92, 1.55, 0.18), rh: V(0.92, 1.55, 0.18), tilt: -4, turn: 0, face: 'happy' },
     music: { lh: V(-0.62, 0.72, 0.3), rh: V(0.62, 0.72, 0.3), tilt: 8, turn: 0, face: 'happy', headphones: true },
     coffee: { lh: V(-0.66, 0.62, 0.08), rh: V(0.3, 0.98, 0.55), tilt: 0, turn: 0, face: 'main', cup: true },
-    lost: { lh: V(-0.62, 2.05, 0.38), rh: V(0.62, 2.05, 0.38), tilt: 9, turn: -14, face: 'main' },
+    lost: { lh: V(-0.78, 0.95, 0.45), rh: V(1.4, 1.35, 0.3), tilt: -6, turn: 6, face: 'shock', question: true },
     desk: { lh: V(-0.22, 0.98, 0.62), rh: V(0.22, 0.98, 0.62), tilt: 0, turn: 0, nod: 10, face: 'main', desk: true, sit: true, cup: true, cupAt: V(0.62, 1.12, 0.6) },
     working: { lh: V(-0.22, 0.98, 0.62), rh: V(0.22, 0.98, 0.62), tilt: 0, turn: 0, nod: 10, face: 'main', desk: true },
   };
@@ -389,6 +425,7 @@ export function createAvatar(THREE, opts = {}) {
     headG.rotation.set((p.nod || 0) * Math.PI / 180, p.turn * Math.PI / 180, -p.tilt * Math.PI / 180);
     phonesG.visible = !!(p.headphones || state.headphones);
     deskG.visible = !!p.desk;
+    questionG.visible = !!p.question;
     standG.visible = !p.sit; sitG.visible = !!p.sit; chairG.visible = !!p.sit;
     // the cup sits in the right hand, tilting toward the mouth when sipping
     cupG.visible = !!p.cup;
