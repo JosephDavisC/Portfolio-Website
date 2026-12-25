@@ -30,7 +30,7 @@ html:has(.site){--menu:76px;scroll-padding-top:var(--menu)}@media(max-width:860p
 html{overflow-x:clip;scroll-behavior:smooth;cursor:url(/cursors/jo-normal-32.png) 8 8,auto}
 :where(.site) :is(a,button,[role=button],[role=button] *){cursor:url(/cursors/jo-thumb-32.png) 8 8,pointer}
 .site{isolation:isolate;background:var(--bg);color:var(--ink);font:400 18px/1.5 "Host Grotesk","HG Fallback",system-ui,sans-serif;transition:background-color .5s,color .5s;overflow-x:clip}
-:where(.site) img,:where(.site) video{display:block;height:auto}:where(.site) a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:1px}:where(.site) a{transition:color .2s,text-decoration-thickness .2s}:where(.site) a:hover{color:var(--accent);text-decoration-thickness:3px}
+:where(.site) img,:where(.site) video{display:block;height:auto}:where(.site) a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:1px}:where(.site) a{transition:color .2s,text-decoration-thickness .2s}@media(hover:hover){:where(.site) a:hover{color:var(--accent);text-decoration-thickness:3px}}
 :where(.site) button{font:inherit;color:inherit;background:none;border:0;padding:0}
 :where(.site) :focus-visible{outline:3px solid var(--accent);outline-offset:4px}
 :where(.site) h1,:where(.site) h2,:where(.site) h3{font-weight:600;letter-spacing:-.04em;line-height:1.02}
@@ -52,7 +52,7 @@ html{overflow-x:clip;scroll-behavior:smooth;cursor:url(/cursors/jo-normal-32.png
 :where(.site) .totop svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 @media(hover:hover){:where(.site) .totop:hover{border-color:var(--accent);color:var(--accent)}}@media(min-width:768px){:where(.site) .totop{right:1.5rem}}
 /* Wide screens: in the empty margin beside the text. Narrower: they step aside while you read down (useStepAside). The chat button does the same. */
-@media(min-width:1280px){:where(.site) .totop{right:clamp(8px,calc(var(--pad)/2 - 24px),24px)}}@media(max-width:1279px){[data-aside] :where(.site) .totop:not(:focus-visible){visibility:hidden;translate:0 140px}}
+@media(min-width:1280px){:where(.site) .totop{right:clamp(8px,calc(var(--pad)/2 - 24px),24px)}}@media(max-width:1279px){[data-aside] :where(.site) .totop:not(:focus-visible){opacity:0;pointer-events:none;translate:0 140px}}
 @media print{:where(.site) .totop{display:none}:where(.site) .menu{position:static}}
 :where(.site) .skip{position:absolute;left:12px;top:-80px;z-index:1001;background:var(--ink);color:var(--bg);padding:.7rem 1.1rem;border-radius:5px;font-weight:600;text-decoration:none}:where(.site) .skip:focus{top:12px}:where(.site) main:focus{outline:none}
 
