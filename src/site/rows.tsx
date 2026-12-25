@@ -126,16 +126,34 @@ export function runRows(scope: Scope, page: HTMLElement, onFilter: (name: string
     more.inert = !on;
     if (on) more.querySelectorAll<HTMLImageElement>('img[data-pic]:not([src])').forEach((img) => (img.src = img.dataset.pic!));
   };
+  /* A row closing above would pull the clicked one off the screen, so keep it where it was until both have settled */
+  let held = 0;
+  const hold = (row: HTMLElement, top: number) => {
+    const mine = ++held;
+    const until = performance.now() + (calm ? 0 : 600);
+    const keep = () => {
+      if (mine !== held) return;
+      const by = row.getBoundingClientRect().top - top;
+      if (Math.abs(by) > 0.5) scrollBy({ top: by, behavior: 'instant' });
+      if (performance.now() < until) scope.frame(keep);
+    };
+    keep();
+  };
+  // Anyone who scrolls meanwhile is in charge
+  for (const type of ['wheel', 'touchmove', 'keydown']) scope.on(window, type, () => held++, { passive: true });
   const api: Rows = {
     rows,
     busy: false,
     closeAll: () => rows.forEach((r) => set(r, false)),
     open(row, jump) {
       const wasOpen = row.classList.contains('open');
+      const above = rows.slice(0, rows.indexOf(row)).some((r) => r.classList.contains('open'));
+      const top = row.getBoundingClientRect().top;
       api.closeAll();
       if (wasOpen && !jump) return;
       set(row, true);
       hide();
+      if (above && !jump) hold(row, top);
       if (jump) scope.wait(() => row.scrollIntoView({ block: 'center', behavior: calm ? 'instant' : 'smooth' }), 60);
     },
   };
