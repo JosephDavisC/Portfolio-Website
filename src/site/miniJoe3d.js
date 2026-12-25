@@ -2,7 +2,8 @@
 // and only the ones on screen are drawn. joe.ts loads this only where it can run smoothly.
 import { createAvatar } from '../lib/avatar3d.js';
 
-export function createMiniJoe(THREE) {
+/** Built in small steps, with a rest between them, so the page never freezes. */
+export async function createMiniJoe(THREE, rest) {
   const V = (x, y, z) => new THREE.Vector3(x, y, z),
     rad = Math.PI / 180,
     clamp = (v, a, b) => Math.min(b, Math.max(a, v));
@@ -12,6 +13,7 @@ export function createMiniJoe(THREE) {
   gl.shadowMap.type = THREE.PCFShadowMap;
   gl.toneMapping = THREE.NoToneMapping;
   gl.setClearColor(0, 0);
+  await rest();
   const scene = new THREE.Scene(),
     pm = new THREE.PMREMGenerator(gl);
   scene.environment = pm.fromScene(new THREE.RoomEnvironment(), 0.04).texture;
@@ -28,11 +30,13 @@ export function createMiniJoe(THREE) {
   const rim = new THREE.DirectionalLight('#BFD8FF', 1.2);
   rim.position.set(3, 3, -4);
   scene.add(rim);
+  await rest();
   const av = createAvatar(THREE, { shadow: false });
   av.group.traverse((o) => {
     if (o.isMesh) o.receiveShadow = true;
   });
   scene.add(av.group);
+  await rest();
   const cam = new THREE.PerspectiveCamera(24, 1, 0.1, 40);
   // legs get a hip to swing from
   const stand = av.group.getObjectByName('legs-standing'),

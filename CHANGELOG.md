@@ -9,6 +9,7 @@ The history of joechamdani.com, newest first. Each version links its GitHub Rele
 - **New design on every public page.** The homepage tells a story, projects and experience are lists you can open, and Mini Joe appears on almost every page.
 - **Cateroute page.** A page about the startup I co-founded, at /projects/cateroute/.
 - **Full HTML for every page.** Each page is drawn once at build time, so search engines and AI readers get all of the text. Every existing address still works.
+- **Latest stories.** The homepage shows the three newest posts.
 - **New tabs.** Links to other pages open in a new tab. The menu and back links stay in the same one.
 - **Less to load.** The first scripts are about a third smaller.
 - **README.** Rewritten around the three versions of the site.

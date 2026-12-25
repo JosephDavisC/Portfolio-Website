@@ -230,6 +230,7 @@ export function runHome(scope: Scope, page: HTMLDivElement) {
     let last = 0;
     let going = false;
     let lit = -1;
+    let first = true;
     if (calm) {
       trip.style.height = 'auto';
       strip.style.cssText = 'flex-wrap:wrap;width:auto';
@@ -255,8 +256,11 @@ export function runHome(scope: Scope, page: HTMLDivElement) {
         Math.min(1, Math.max(0, (f.offsetLeft + f.offsetWidth / 2 - width / 2) / span)),
       );
       aim();
-      now = goal;
+      // Only the first time. Later a photo may finish loading mid-scroll, and jumping to the goal would show as a stutter.
+      if (first || calm) now = goal;
+      first = false;
       paint();
+      if (now !== goal) wake();
     }
     function paint() {
       if (calm) return;

@@ -342,7 +342,7 @@ export default function Home() {
             ))}
           </p>
         </section>
-        <section className="trip" id="story2">
+        <section className="trip" id="story2" data-ride="">
           <div className="pin">
             <div className="head pad">
               <h2>How I got here</h2>

@@ -191,9 +191,14 @@ function canRunLive() {
 
 const whenIdle = (fn: () => void) =>
   window.requestIdleCallback ? requestIdleCallback(fn, { timeout: 3000 }) : setTimeout(fn, 700);
+/** True while a section that moves with the scroll is on screen. Nothing heavy may start there. */
+const inRide = () => {
+  const box = document.querySelector('[data-ride]')?.getBoundingClientRect();
+  return !!box && box.top < innerHeight && box.bottom > 0;
+};
 const notScrolling = () =>
   new Promise<void>((done) => {
-    const check = () => (performance.now() - lastScroll > 600 ? done() : setTimeout(check, 250));
+    const check = () => (performance.now() - lastScroll > 600 && !inRide() ? done() : setTimeout(check, 250));
     check();
   });
 
@@ -205,6 +210,8 @@ function wantLive() {
   else addEventListener('load', () => setTimeout(() => whenIdle(goLive), 300), { once: true });
 }
 
+const rest = () => new Promise<void>((done) => whenIdle(done)).then(notScrolling);
+
 async function goLive() {
   await notScrolling();
   if (!canRunLive()) return;
@@ -213,7 +220,7 @@ async function goLive() {
       import(/* @vite-ignore */ new URL(THREE_FILE, location.origin).href),
       import('./miniJoe3d.js'),
     ]);
-    const api = createMiniJoe(THREE) as Live;
+    const api = (await createMiniJoe(THREE, rest)) as Live;
     // Too slow after all: back to pictures, and remember that for this visit
     api.onslow = () => {
       live = null;
