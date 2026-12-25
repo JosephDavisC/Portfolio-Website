@@ -46,7 +46,6 @@
 :where(.s-home) .panel .side{position:absolute;left:50%;top:18px;width:48px;height:48px;margin:0 0 0 -24px;transition:opacity .12s}:where(.s-home) .panel.on .side{opacity:0}
 :where(.s-home) .panel .role{color:#B9C5D8;margin-top:.5rem}
 :where(.s-home) .panel .links{display:flex;flex-wrap:wrap;gap:.2rem 1.2rem;margin-top:.8rem;font-weight:500;position:relative;z-index:3}
-:where(.s-home) .panel a:hover{color:#8FC1FF}
 
 :where(.s-home) .hero>div:first-child{position:relative}:where(.s-home) .heroj{position:absolute;right:0;bottom:-34px;width:clamp(150px,13.5vw,215px)}
 :where(.s-home) .hero .sub{max-width:min(36em,calc(100% - clamp(150px,13.5vw,215px) - 24px))}
@@ -115,9 +114,10 @@
 :where(.s-home) .roles li img{width:52px;height:52px;border-radius:8px;object-fit:contain;background:#fff}
 @media(hover:hover){:where(.s-home) .roles li:hover{padding-left:16px}:where(.s-home) .roles li:hover b{color:var(--accent)}}
 :where(.s-home) .roles blockquote{font-size:clamp(1.4rem,2vw,1.9rem);font-weight:500;line-height:1.2;letter-spacing:-.025em}
-:where(.s-home) .roles figure{min-height:15rem}:where(.s-home) .roles blockquote .w>i{animation-delay:calc(var(--n)*18ms)}:where(.s-home) .roles .next{margin-top:1.1rem;text-decoration:underline;text-underline-offset:.22em}
+:where(.s-home) .roles figure{min-height:15rem}:where(.s-home) .roles blockquote .w>i{animation-delay:calc(var(--n)*18ms)}:where(.s-home) .roles .next{margin-top:1.1rem;text-decoration:underline;text-underline-offset:.22em;text-decoration-thickness:1px;transition:color .2s,text-decoration-thickness .2s}@media(hover:hover){:where(.s-home) .roles .next:hover{color:var(--accent);text-decoration-thickness:3px}}
 :where(.s-home) .roles cite{display:flex;gap:.8rem;align-items:center;font-style:normal;margin-top:1.2rem;font-size:1rem;line-height:1.3}
 :where(.s-home) .roles cite img{width:50px;height:50px;border-radius:50%;object-fit:cover}
+:where(.s-home) .faces{display:grid;flex:none}:where(.s-home) .faces img{grid-area:1/1;opacity:0;transition:opacity .25s}:where(.s-home) .faces img.on{opacity:1}
 
 /* latest stories */
 :where(.s-home) .latest{padding-top:clamp(90px,11vw,170px)}

@@ -93,7 +93,12 @@ function Quotes() {
         <Words key={at} text={`\u201C${q.text}\u201D`} from={0} />
       </blockquote>
       <cite>
-        <img id="qi" src={q.photo} alt="" loading="lazy" decoding="async" />
+        {/* One picture each: Safari can keep showing the last person when a single picture changes its address */}
+        <span className="faces">
+          {QUOTES.map((one, i) => (
+            <img key={one.photo} className={i === at ? 'on' : undefined} src={one.photo} alt="" loading="lazy" />
+          ))}
+        </span>
         <span id="qa">
           {q.name}
           <br />

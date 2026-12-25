@@ -140,11 +140,15 @@ export function addJoe(scope: Scope, holder: HTMLElement, options: JoeOptions = 
   return v;
 }
 
-/** Poke him to change pose, drag him to spin (3D only). */
+/** Point at him and he greets you, poke him to change pose, drag him to spin (3D only). */
 export function pokeJoe(scope: Scope, el: HTMLElement, v: JoeView, poses: Pose[]) {
   let turn = 0;
   let from: number | null = null;
   let moved = 0;
+  scope.on(el, 'pointerenter', (e: PointerEvent) => {
+    if (e.pointerType !== 'mouse' || isCalm() || from !== null || v.until > performance.now()) return;
+    v.play(v.base === 'wave' ? 'happy' : 'wave', 1500);
+  });
   scope.on(el, 'pointerdown', (e: PointerEvent) => {
     from = e.clientX;
     moved = 0;
