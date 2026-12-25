@@ -12,3 +12,8 @@ coverage/
 .zip
 .vscode/
 .claude/
+
+# Local settings
+config.php
+*-config.php
+*-config.json
