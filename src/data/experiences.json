@@ -22,7 +22,7 @@
     },
     "seo": {
       "title": "Whitespace Solutions Internship - AI Product Intern",
-      "description": "Joseph Chamdani was AI Product Intern at Whitespace Solutions in Jakarta from July to September 2026, shipping full-stack features and semantic search on an AI sales-training platform.",
+      "description": "AI Product Intern at Whitespace Solutions in Jakarta, July to September 2026. Shipped full-stack features and semantic search on an AI sales-training platform.",
       "keywords": [
         "Joseph Chamdani",
         "AI Product Intern",
@@ -109,7 +109,7 @@
     },
     "seo": {
       "title": "Sector Internship - AI Research & Development",
-      "description": "AI Research & Development internship at Sector, a cybersecurity company in Jakarta. Built AI labeling systems, authored 3 research papers, and developed tools for penetration testing automation and threat detection.",
+      "description": "AI Research & Development internship at Sector, a Jakarta cybersecurity company: AI labeling systems, 3 research papers and penetration testing tools.",
       "keywords": ["Joseph Chamdani", "AI internship", "cybersecurity", "Sector", "penetration testing", "machine learning", "research papers", "AI labeling", "threat detection", "Jakarta"]
     },
     "highlights": [
@@ -132,14 +132,16 @@
         "author": "Suredsi Ulpada",
         "role": "Lead IT Security Consultant",
         "company": "Sector",
-        "linkedin": "https://www.linkedin.com/in/suredsi-ulpada/"
+        "linkedin": "https://www.linkedin.com/in/suredsi-ulpada/",
+        "image": "/images/testimonials/suredsi-ulpada.webp"
       },
       {
         "quote": "Great to have worked on the same team with Jo. He is always reliable and consistently delivers his best results, even in challenging situations.",
         "author": "Anggi Gunawan",
         "role": "Founder",
         "company": "Sector",
-        "linkedin": "https://www.linkedin.com/in/anggi-gunawan17/"
+        "linkedin": "https://www.linkedin.com/in/anggi-gunawan17/",
+        "image": "/images/testimonials/anggi-gunawan.webp"
       },
       {
         "quote": "Despite the different time zone, Jo consistently delivers exceptional work and adds great value to the team. Not only did he contribute to building an automated vulnerability detection system, but he also produced an outstanding research paper. His insights and expertise play a crucial role in shaping the direction of our ongoing projects. Jo's ability to analyze complex problems and propose effective solutions significantly enhances our team's performance.",

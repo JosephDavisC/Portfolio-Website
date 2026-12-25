@@ -1,0 +1,81 @@
+/* Fonts. The fallbacks have the same width as Host Grotesk, so nothing jumps when it arrives. */
+@font-face{font-family:"Host Grotesk";src:url(/fonts/host-grotesk.woff2) format("woff2");font-weight:300 800;font-display:block}
+@font-face{font-family:"HG Fallback";src:local("Arial Bold"),local("Arial-BoldMT");font-weight:600 800;size-adjust:97.3%;ascent-override:103.8%;descent-override:32.9%;line-gap-override:0%}@font-face{font-family:"HG Fallback";src:local("Arial");font-weight:300 500;size-adjust:103.8%;ascent-override:97.3%;descent-override:30.8%;line-gap-override:0%}
+/* START: browser defaults, stated on purpose. The chat widget and a few older pages bring Tailwind's reset, and it must not change these pages. */
+:where(.site){text-align:start;letter-spacing:normal}
+:where(.site) h1{font-size:2em}:where(.site) h3{font-size:1.17em}
+:where(.site) a{text-decoration:underline}
+:where(.site) ul{list-style:disc}:where(.site) ol{list-style:decimal}:where(.site) :is(ul,ol){padding:0 0 0 40px}
+:where(.site) :is(b,strong,dt b){font-weight:bolder}
+:where(.site) :is(img,video){max-width:none}
+:where(.site) :is(svg,canvas,iframe){display:inline;vertical-align:baseline}
+:where(.site) :is(h1,h2,h3,p,li,a,b,span,button,input){font-family:inherit}
+:where(.site) input{margin:2px;padding:0;color:inherit}
+:where(.site) dialog{padding:1em}
+/* The page behind everything */
+html,body{background:#F9F7F2}html.dark,.dark body{background:#141B2D}body{margin:0}
+body:has(.site)::before{content:none}
+html.no-transitions *,html.no-transitions *::before,html.no-transitions *::after{transition:none!important}
+html:not(.dark) .to-light,.dark .to-dark{display:none!important}
+#progress{position:fixed;inset:0 0 auto;height:3px;z-index:10000;background:#4CBB17;transform-origin:0 0;transform:scaleX(0);opacity:0;pointer-events:none;transition:opacity .2s}.dark #progress{background:#60A5FA}
+#progress.on{opacity:1;transform:scaleX(.9);transition:transform 8s cubic-bezier(.1,.7,.2,1),opacity .15s}
+/* END */
+/* Shared by every page: colours, type, menu, buttons, Mini Joe */
+.site{--bg:#F9F7F2;--ink:#3D2B1F;--soft:#6B5A4E;--line:#D5CCBE;--accent:#2F7A0E;--fill:#4CBB17;--fillink:#1E150F;--ease:cubic-bezier(.2,.8,.2,1);--pad:max(clamp(20px,4.5vw,72px),calc((100vw - 1640px)/2))}
+.dark .site{--bg:#141B2D;--ink:#F3F6FB;--soft:#A9B4C6;--line:#303C55;--accent:#60A5FA;--fill:#60A5FA;--fillink:#0F1520}
+:where(.site) *{box-sizing:border-box;margin:0}
+html{overflow-x:clip;scroll-behavior:smooth;cursor:url(/cursors/jo-normal-32.png) 8 8,auto}
+:where(.site) :is(a,button,[role=button],[role=button] *){cursor:url(/cursors/jo-thumb-32.png) 8 8,pointer}
+.site{background:var(--bg);color:var(--ink);font:400 18px/1.5 "Host Grotesk","HG Fallback",system-ui,sans-serif;transition:background-color .5s,color .5s;overflow-x:clip}
+:where(.site) img,:where(.site) video{display:block;height:auto}:where(.site) a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:1px}:where(.site) a:hover{color:var(--accent)}
+:where(.site) button{font:inherit;color:inherit;background:none;border:0;padding:0}
+:where(.site) :focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+:where(.site) h1,:where(.site) h2,:where(.site) h3{font-weight:600;letter-spacing:-.04em;line-height:1.02}
+:where(.site) h2{font-size:clamp(2.3rem,4.6vw,4.3rem)}
+:where(.site) .pad{padding-inline:var(--pad)}
+:where(.site) .soft{color:var(--soft)}
+:where(.site) .btn{display:inline-block;background:var(--fill);color:var(--fillink);font-weight:600;text-decoration:none;padding:.85rem 1.35rem;border-radius:5px;transition:transform .15s}
+:where(.site) .btn:hover{color:var(--fillink)}:where(.site) .btn:active{transform:scale(.96)}
+
+:where(.site) nav{display:flex;align-items:center;gap:1.6rem;height:76px;font-weight:500}
+:where(.site) nav img{width:42px;border-radius:9px}:where(.site) nav a{text-decoration:none;padding-block:.6rem}:where(.site) nav .name{display:flex;align-items:center;gap:.8rem;font-weight:600;margin-right:auto}
+
+:where(.site) .skip{position:absolute;left:12px;top:-80px;z-index:99;background:var(--ink);color:var(--bg);padding:.7rem 1.1rem;border-radius:5px;font-weight:600;text-decoration:none}:where(.site) .skip:focus{top:12px}:where(.site) main:focus{outline:none}
+
+/* Mini Joe: a still picture until the 3D version is ready */
+:where(.site) .mj{position:relative;display:block;aspect-ratio:1;touch-action:pan-y}:where(.site) .mj img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 100%}:where(.site) .mj canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0}
+:where(.site) .mj.live img{opacity:0}:where(.site) .mj.live canvas{opacity:1;transition:opacity .3s}
+:where(.site) #peek{position:fixed;left:0;top:0;width:270px;height:200px;object-fit:cover;border-radius:5px;z-index:9;pointer-events:none;opacity:0;transition:opacity .2s}
+:where(.site) footer{margin-top:70px;padding-block:20px;display:flex;gap:1.4rem;color:var(--soft);font-size:1rem}
+/* Picture mode: the pose pops in, and he rocks while he walks */
+:where(.site) .mj.pop img{animation:pop .32s cubic-bezier(.3,1.5,.5,1)}@keyframes pop{from{transform:scale(.93)}}
+:where(.site) .mj img{transform-origin:50% 100%}:where(.site) .mj.walks:not(.live) img{animation:rock .38s linear infinite alternate}@keyframes rock{from{transform:rotate(-4deg)}to{transform:rotate(4deg) translateY(-3px)}}
+@media(max-width:860px){.site{font-size:17px}:where(.site) nav{gap:1.1rem;height:66px}:where(.site) nav .name span,:where(.site) nav .hide{display:none}:where(.site) #peek{display:none}}
+@media(prefers-reduced-motion:reduce){:where(.site) *,:where(.site) *::before{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+:where(.site) p,:where(.site) li,:where(.site) h2,:where(.site) h3{text-wrap:pretty}
+@media(max-width:385px){:where(.site) nav{gap:.8rem;font-size:15.5px}:where(.site) nav a[href$="#contact"]{display:none}}
+/* Light and dark switch: looks like a button */
+:where(.site) #theme{display:inline-flex;align-items:center;gap:.5rem;height:42px;padding:0 .85rem;border:1.5px solid var(--soft);border-radius:5px;transition:border-color .2s,color .2s,transform .15s}:where(.site) #theme svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .5s var(--ease)}:where(.site) #theme:active{transform:scale(.95)}
+@media(hover:hover){:where(.site) #theme:hover{border-color:var(--accent);color:var(--accent)}:where(.site) #theme:hover svg{transform:rotate(40deg)}}
+@media(max-width:860px){:where(.site) #theme{width:42px;padding:0;justify-content:center;flex:none}:where(.site) #theme span{display:none}}
+@media(max-width:430px){:where(.site) nav{gap:.85rem}}@media(max-width:385px){:where(.site) nav{gap:.75rem}}
+/* Links that do something look like buttons: the main one is filled, the rest are outlined. Sources and video links stay as plain text. */
+:where(.site) :is(:is(.cta,.bye,.more .links,.panel .links,header .links,.prose>.links)>:is(a,button):not(.btn),a[data-b]){display:inline-flex;align-items:center;justify-content:center;padding:calc(.85rem - 1.5px) 1.25rem;border:1.5px solid var(--soft);border-radius:5px;font-weight:600;text-decoration:none!important;transition:border-color .2s,color .2s,background-color .2s,transform .15s}
+:where(.site) :is(.more,.panel) .links>a:first-child{background:var(--fill);border-color:var(--fill)!important;color:var(--fillink)!important}
+:where(.site) :is(.cta,.bye,.more .links,.panel .links,header .links,.prose>.links)>:is(a,button):active{transform:scale(.96)}
+@media(hover:hover){:where(.site) :is(:is(.cta,.bye,.more .links,.panel .links,header .links,.prose>.links)>:is(a,button):not(.btn),a[data-b]):hover{border-color:var(--accent);color:var(--accent)}:where(.site) .btn:hover,:where(.site) :is(.more,.panel) .links>a:first-child:hover{filter:brightness(1.08)}}
+:where(.site) :is(.cta,.bye,.more .links,.panel .links,header .links,.prose>.links){gap:.7rem!important}
+:where(.site) .panel .links>a{padding:calc(.62rem - 1.5px) 1rem!important}
+:where(.site) .panel .links>a:not(:first-child){border-color:#A9B4C6!important}
+:where(.site) .end .in{gap:.7rem!important}:where(.site) .end .in a[href^=mailto]{margin-inline:.6rem}
+@media(max-width:860px){:where(.site) .end .in a[href^=mailto]{margin:.3rem 0;flex-basis:100%}}
+
+/* What comes next: one big card, photo on the left, a real button on the right */
+:where(.site) .upnext{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);margin:clamp(80px,10vw,150px) var(--pad) 0;border:1.5px solid var(--soft);border-radius:8px;overflow:hidden;text-decoration:none;transition:border-color .2s}
+:where(.site) .upnext img{width:100%;height:100%;min-height:clamp(200px,22vw,360px);object-fit:cover;background:var(--line);transition:transform .7s var(--ease)}
+:where(.site) .upnext .in{position:relative;background:var(--bg);display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:clamp(22px,3.4vw,60px)}
+:where(.site) .upnext b{font-weight:600;font-size:clamp(1.6rem,3.3vw,3.3rem);letter-spacing:-.045em;line-height:1.03;margin:.5rem 0 1.5rem;text-wrap:balance}
+:where(.site) .upnext:hover{color:inherit}:where(.site) .upnext:active .btn{transform:scale(.96)}
+@media(hover:hover){:where(.site) .upnext:hover{border-color:var(--accent)}:where(.site) .upnext:hover img{transform:scale(1.035)}:where(.site) .upnext:hover .btn{filter:brightness(1.08)}}
+@media(max-width:700px){:where(.site) .upnext{grid-template-columns:minmax(0,1fr)}:where(.site) .upnext img{height:auto;min-height:0;aspect-ratio:16/10}:where(.site) .upnext .btn{width:100%;text-align:center}}

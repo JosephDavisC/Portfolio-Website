@@ -11,9 +11,21 @@
 
         // Apply saved theme
         // Default is LIGHT; dark only when the visitor explicitly chose it
-        var theme = localStorage.getItem('joechamdani-theme');
+        var theme;
+        try { theme = localStorage.getItem('joechamdani-theme'); } catch (e) { /* storage is blocked */ }
         if (theme === 'dark') {
           document.documentElement.classList.add('dark');
+        }
+
+        // One HTML file per page. If this one was built for another address, hide it until React draws the right page
+        // /projects/index.html and /projects// are the same page as /projects/
+        var clean = location.pathname.replace(/\/index\.html$/, '/').replace(/\/{2,}/g, '/');
+        if (clean !== location.pathname) history.replaceState(null, '', clean + location.search + location.hash);
+        var built = document.documentElement.dataset.path;
+        if (built && built !== location.pathname.replace(/\/?$/, '/')) {
+          document.documentElement.classList.add('other-page');
+          // If the scripts never arrive, show what this file has rather than nothing
+          setTimeout(function () { document.documentElement.classList.remove('other-page'); }, 8000);
         }
 
         // Re-enable transitions after page loads
@@ -27,12 +39,10 @@
         });
       })();
     </script>
+    <style>.other-page #root{visibility:hidden}</style>
     <!-- Self-hosted fonts for performance (no external requests) -->
-    <link rel="preload" href="/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="/fonts/jetbrains-mono-latin-v2.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/host-grotesk.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" as="image" href="/Joseph_Chamdani.webp" type="image/webp" fetchpriority="high">
-    <link rel="stylesheet" href="/fonts/fonts.css">
 
     <!-- Analytics loaded after page is interactive (deferred for performance) -->
     <script>
@@ -66,8 +76,9 @@
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     
+    <!--seo-->
     <title>Joseph Davis Chamdani | Informatics @ UW</title>
-    <meta name="description" content="Joseph Davis Chamdani — Co-Founder of Cateroute and UW Informatics student specializing in AI, data, and product engineering. 1st place UW Claude Hackathon. Ex Sector, Stockbit." />
+    <meta name="description" content="Co-Founder of Cateroute. UW Informatics student specializing in AI, data, and product engineering. 1st place UW Claude Hackathon. Ex Sector, Stockbit." />
     <meta name="author" content="Joseph Davis Chamdani" />
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href="https://joechamdani.com/" />
@@ -237,15 +248,13 @@
             "url": "https://joechamdani.com/",
             "author": { "@type": "Person", "name": "Joseph Davis Chamdani", "url": "https://joechamdani.com/" }
           },
-          { "@type": "SiteNavigationElement", "position": 1, "name": "Projects", "url": "https://joechamdani.com/projects" },
-          { "@type": "SiteNavigationElement", "position": 2, "name": "Milestones", "url": "https://joechamdani.com/#milestones" },
-          { "@type": "SiteNavigationElement", "position": 3, "name": "Credentials", "url": "https://joechamdani.com/#certifications" },
-          { "@type": "SiteNavigationElement", "position": 4, "name": "Awards", "url": "https://joechamdani.com/#awards" },
-          { "@type": "SiteNavigationElement", "position": 5, "name": "Blog", "url": "https://joechamdani.com/#blog" },
-          { "@type": "SiteNavigationElement", "position": 6, "name": "Contact", "url": "https://joechamdani.com/#contact" }
+          { "@type": "SiteNavigationElement", "position": 1, "name": "Projects", "url": "https://joechamdani.com/projects/" },
+          { "@type": "SiteNavigationElement", "position": 2, "name": "Experience", "url": "https://joechamdani.com/experience/" },
+          { "@type": "SiteNavigationElement", "position": 3, "name": "Blog", "url": "https://joechamdani.com/blog/" }
         ]
       }
     </script>
+    <!--/seo-->
 
     <script>
       console.log(`
@@ -339,7 +348,7 @@
         <h2>Education</h2>
         <ul>
           <li>University of Washington - B.S. Informatics (2025 - 2027)</li>
-          <li>Bellevue College - A.A.S. Computer Science (2023 - 2025)</li>
+          <li>Bellevue College - Associate in Arts (2023 - 2025)</li>
         </ul>
 
         <h2>Contact</h2>
