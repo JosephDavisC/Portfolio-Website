@@ -2,6 +2,14 @@
 
 The history of joechamdani.com, newest first. Each version links its GitHub Release, which has the full notes. All dates are Pacific time (America/Los_Angeles). A version's date is the day its GitHub Release was published. PR numbers link to the pull request.
 
+## v3.1.1: Photo rows and dropdowns (24 Dec 2026)
+
+[Release notes](https://github.com/JosephDavisC/Portfolio-Website/releases/tag/v3.1.1) · [#21](https://github.com/JosephDavisC/Portfolio-Website/pull/21)
+
+- **Photo rows.** Arrows, a slim line to grab, and dragging with the mouse replace the thick scroll bar.
+- **Dropdowns.** The rackets section and the project and experience rows open with more movement, and the row you click stays in place.
+- **Scroll bars** match the light and dark themes.
+
 ## v3.1.0: Share pictures and old favorites (24 Dec 2026)
 
 [Release notes](https://github.com/JosephDavisC/Portfolio-Website/releases/tag/v3.1.0) · [#20](https://github.com/JosephDavisC/Portfolio-Website/pull/20)
