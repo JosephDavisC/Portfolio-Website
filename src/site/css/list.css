@@ -16,8 +16,13 @@
 :where(.s-list) .plus{position:relative;width:18px;height:18px}:where(.s-list) .plus::before,:where(.s-list) .plus::after{content:"";position:absolute;left:0;top:8px;width:18px;height:2px;background:currentColor;transition:transform .35s var(--ease)}:where(.s-list) .plus::after{transform:rotate(90deg)}:where(.s-list) .open .plus::after{transform:none}
 @media(hover:hover){:where(.s-list) .list h2 button:hover{padding-left:14px}:where(.s-list) .list h2 button:hover :is(.t,.plus){color:var(--accent)}}
 :where(.s-list) .list li.picked .t{color:var(--accent)}
-:where(.s-list) .more{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s var(--ease);visibility:hidden}:where(.s-list) .more>div{overflow:hidden;min-height:0}
-:where(.s-list) .open>.more{grid-template-rows:1fr;visibility:visible}
+:where(.s-list) .more{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s var(--ease),visibility 0s .45s;visibility:hidden}:where(.s-list) .more>div{overflow:hidden;min-height:0}
+:where(.s-list) .open>.more{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows .5s var(--ease)}
+/* What's inside arrives in order: photo, small photos, words, links. On the way out it all leaves at once. */
+:where(.s-list) .more .in>div>*{opacity:0;transform:translateY(18px);transition:opacity .16s,transform .16s}:where(.s-list) li:not(.open)>.more .in>:where(div:first-child)>img{transform:translateY(26px) scale(.965);transform-origin:0 100%}
+:where(.s-list) .open>.more .in>div>*{opacity:1;transform:none;transition:opacity .5s var(--ease),transform .6s var(--ease);transition-delay:calc(var(--n,0)*55ms + 70ms)}
+:where(.s-list) .more .thumbs,:where(.s-list) .more .in>div+div>:nth-child(1){--n:1}:where(.s-list) .more .in>div+div>:nth-child(2){--n:2}:where(.s-list) .more .in>div+div>:nth-child(3){--n:3}:where(.s-list) .more .in>div+div>:nth-child(n+4){--n:4}
+:where(.s-list) .list h2 img{transition:transform .45s var(--ease)}:where(.s-list) .open h2 img{transform:scale(1.08) rotate(-4deg)}
 :where(.s-list) .more .in{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(20px,3.5vw,56px);align-items:center;padding:.4rem 0 2.4rem}
 :where(.s-list) .more img{width:100%;border-radius:6px;background:var(--line)}
 :where(.s-list) .more p{max-width:36em;font-size:1.15rem}:where(.s-list) .more .tech{margin-top:.9rem;font-size:1rem}
