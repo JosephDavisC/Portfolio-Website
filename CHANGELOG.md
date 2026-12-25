@@ -2,6 +2,12 @@
 
 The history of joechamdani.com, newest first. Each version links its GitHub Release, which has the full notes. All dates are Pacific time (America/Los_Angeles). A version's date is the day its GitHub Release was published. PR numbers link to the pull request.
 
+## v3.1.4: Button logos (25 Dec 2026)
+
+[Release notes](https://github.com/JosephDavisC/Portfolio-Website/releases/tag/v3.1.4)
+
+- **Button logos.** The GitHub, LinkedIn and "Copy the link" buttons have small logos that match the text in light and dark mode.
+
 ## v3.1.3: Buttons, hover and menu (25 Dec 2026)
 
 [Release notes](https://github.com/JosephDavisC/Portfolio-Website/releases/tag/v3.1.3) · [#22](https://github.com/JosephDavisC/Portfolio-Website/pull/22)
