@@ -4,6 +4,8 @@ The history of joechamdani.com, newest first. Each version links its GitHub Rele
 
 ## v3.0.1: Menu and up button (24 Dec 2026)
 
+[Release notes](https://github.com/JosephDavisC/Portfolio-Website/releases/tag/v3.0.1)
+
 - **The menu stays on screen.** It no longer scrolls away, except on a phone held sideways, where there is no room for it.
 - **Back to top.** A button above the chat button takes you up. It appears after you scroll.
 - **README.** Redrawn, with versions for phones and dark mode, a tour of the site, and the very first website.

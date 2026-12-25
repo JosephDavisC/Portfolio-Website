@@ -118,7 +118,7 @@ scripts/
 <td width="50%" valign="top"><a href="https://youtu.be/PpamoGkq0po"><img src=".github/readme/gen-1.webp" alt="Version 1: dark blue with a red and blue gradient" width="100%"></a><br><b>v1, November 2025</b><br>The first React version. Dark glass and gradients everywhere. <a href="https://youtu.be/PpamoGkq0po">Watch the walkthrough</a>.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><a href="https://github.com/JosephDavisC/Portfolio-Website/releases/tag/v2-final"><img src=".github/readme/gen-2.webp" alt="Version 2: warm paper, a green underline and thick outlines" width="100%"></a><br><b>v2, January 2026</b><br>Paper, tennis and coffee. It grew a blog, case studies and the first Mini Joe. <a href="https://github.com/JosephDavisC/Portfolio-Website/releases/tag/v2-final">See the code</a>.</td>
+<td width="50%" valign="top"><a href="https://joechamdani.com/v2/"><img src=".github/readme/gen-2.webp" alt="Version 2: warm paper, a green underline and thick outlines" width="100%"></a><br><b>v2, January 2026</b><br>Paper, tennis and coffee. It grew a blog, case studies and the first Mini Joe. <a href="https://joechamdani.com/v2/">It's still up too</a>.</td>
 <td width="50%" valign="top"><a href="https://joechamdani.com"><img src=".github/readme/gen-3.webp" alt="Version 3 in dark mode: one long sentence about Joseph next to his photo" width="100%"></a><br><b>v3, December 2026</b><br>One sentence about me, and a site you can play with. <a href="https://joechamdani.com">Go play</a>.</td>
 </tr>
 </table>
