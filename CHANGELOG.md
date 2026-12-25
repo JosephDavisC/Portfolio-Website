@@ -2,9 +2,9 @@
 
 The history of joechamdani.com, newest first. Each version links its GitHub Release, which has the full notes. All dates are Pacific time (America/Los_Angeles). A version's date is the day its GitHub Release was published. PR numbers link to the pull request.
 
-## Next
+## v3.0.0: A new design (24 Dec 2026)
 
-### v3.0.0: a new design
+[Release notes](https://github.com/JosephDavisC/Portfolio-Website/releases/tag/v3.0.0) · [#19](https://github.com/JosephDavisC/Portfolio-Website/pull/19)
 
 - **New design on every public page.** The homepage tells a story, projects and experience are lists you can open, and Mini Joe appears on almost every page.
 - **Cateroute page.** A page about the startup I co-founded, at /projects/cateroute/.
