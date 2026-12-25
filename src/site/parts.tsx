@@ -15,7 +15,7 @@ export const EMAIL = 'joseph@joechamdani.com';
 /* ---------- Page ---------- */
 
 const MENU = [
-  ['Work', '/projects/'],
+  ['Projects', '/projects/'],
   ['Roles', '/experience/'],
   ['Blog', '/blog/'],
 ];
@@ -53,9 +53,52 @@ function useScrolled(far: number) {
   return past;
 }
 
+/**
+ * The round buttons float over the page. Where there is no empty margin for them (see base.css), they step aside
+ * while you read down and come back when you scroll up, reach the end, or sit at the top with nothing to cover.
+ */
+function useStepAside() {
+  useEffect(() => {
+    const root = document.documentElement;
+    let last = scrollY;
+    const covers = () => {
+      const x = innerWidth - 40;
+      return [20, 40, 60].some((up) =>
+        [x - 20, x, x + 20].some((at) =>
+          document.elementsFromPoint(at, innerHeight - up).some((el) => {
+            // A row as wide as the page can still be tapped anywhere else
+            const control = el.closest<HTMLElement>('main :is(a, button, input)');
+            return control && control.offsetWidth < innerWidth * 0.6;
+          }),
+        ),
+      );
+    };
+    const check = () => {
+      const y = scrollY;
+      const end = y + innerHeight > root.scrollHeight - 60;
+      if (y < 40) root.toggleAttribute('data-aside', !end && covers());
+      else if (end) root.removeAttribute('data-aside');
+      else if (Math.abs(y - last) < 8) return;
+      else root.toggleAttribute('data-aside', y > last);
+      last = y;
+    };
+    check();
+    const later = setTimeout(check, 1200); // fonts and pictures have settled
+    addEventListener('scroll', check, { passive: true });
+    addEventListener('resize', check);
+    return () => {
+      clearTimeout(later);
+      removeEventListener('scroll', check);
+      removeEventListener('resize', check);
+      root.removeAttribute('data-aside');
+    };
+  }, []);
+}
+
 /** Back to the top. Sits right above the chat button. */
 function Up() {
   const show = useScrolled(0.8);
+  useStepAside();
   const go = () => {
     const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
     scrollTo({ top: 0, behavior: calm ? 'instant' : 'smooth' });
