@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { track } from '@/lib/track';
 import { A } from './links';
+import { pic, zoom } from './parts';
 import { isCalm, type Scope } from './scope';
 
 /* Rows that open in place, with filters and a photo that follows the mouse. Used by Projects and Experience. */
@@ -16,6 +17,8 @@ export interface RowData {
   alt: string;
   body: ReactNode;
   links: [href: string, label: string][];
+  /** More photos, small under the first one. A click opens them large. */
+  photos?: [src: string, caption: string][];
   big?: boolean;
   year?: string;
   place?: string;
@@ -49,7 +52,25 @@ export function Row(r: RowData) {
       <div className="more" id={`d-${r.id}`} role="region" aria-labelledby={`b-${r.id}`} {...CLOSED}>
         <div>
           <div className="in">
-            <img data-pic={r.picture} {...size} alt={r.alt} decoding="async" />
+            <div>
+              <img data-pic={r.picture} {...size} alt={r.alt} decoding="async" />
+              {!!r.photos?.length && (
+                <p className="thumbs">
+                  {r.photos.map(([src, caption]) => {
+                    const { src: small, ...box } = pic(src, 320);
+                    return (
+                      <button
+                        key={src}
+                        aria-label={`Open photo: ${caption}`}
+                        onClick={(e) => zoom(e.currentTarget, pic(src, 1400).src, caption, caption)}
+                      >
+                        <img data-pic={small} {...box} alt="" decoding="async" />
+                      </button>
+                    );
+                  })}
+                </p>
+              )}
+            </div>
             <div>
               {r.body}
               <p className="links">
@@ -103,8 +124,7 @@ export function runRows(scope: Scope, page: HTMLElement, onFilter: (name: string
     row.querySelector('button')!.setAttribute('aria-expanded', String(on));
     const more = row.querySelector<HTMLElement>('.more')!;
     more.inert = !on;
-    const img = on && more.querySelector<HTMLImageElement>('img[data-pic]');
-    if (img && !img.src) img.src = img.dataset.pic!;
+    if (on) more.querySelectorAll<HTMLImageElement>('img[data-pic]:not([src])').forEach((img) => (img.src = img.dataset.pic!));
   };
   const api: Rows = {
     rows,

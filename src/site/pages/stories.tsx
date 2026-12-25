@@ -1,10 +1,11 @@
+import { useRef, useState } from 'react';
 import { useParams } from 'react-router';
 import episodes from '@/data/episodes.json';
 import pages from '@/data/projectPages.json';
 import { formatPosted, newestFirst } from '@/lib/episodes';
 import { track } from '@/lib/track';
 import { A } from '../links';
-import { Bye, MiniJoe, Page, Photo, UpNext, Viewer, YouTube } from '../parts';
+import { Bye, MiniJoe, Page, Photo, UpNext, Viewer, YouTube, Zoom } from '../parts';
 import { has } from '../scope';
 import NotFound from './NotFound';
 
@@ -22,6 +23,55 @@ const Steps = ({ steps }: { steps: { title: string; body: string }[] }) => (
     ))}
   </ol>
 );
+
+type Person = { name: string; note?: string; url: string; box: number[] };
+
+/** Point at someone to see their name. A click opens their LinkedIn; on a phone the first tap only shows the name. */
+function TeamPhoto({ src, alt, caption, people }: { src: string; alt: string; caption: string; people: Person[] }) {
+  const [who, setWho] = useState<Person | null>(null);
+  const touch = useRef(false);
+  return (
+    <figure className="crew">
+      <div className="frame" onPointerLeave={(e) => e.pointerType === 'mouse' && setWho(null)}>
+        <Zoom src={src} max={1600} alt={alt} caption={caption} />
+        <div className="people">
+          {people.map((p) => {
+            const [left, top, width, height] = p.box;
+            return (
+              <A
+                key={p.name}
+                href={p.url}
+                className={who === p ? 'on' : undefined}
+                aria-label={`${p.name}${p.note ? `, ${p.note}` : ''}, on LinkedIn`}
+                style={{ left: `${left}%`, top: `${top}%`, width: `${width}%`, height: `${height}%` }}
+                onPointerDown={(e) => (touch.current = e.pointerType === 'touch')}
+                onPointerEnter={(e) => e.pointerType === 'mouse' && setWho(p)}
+                onFocus={(e) => e.currentTarget.matches(':focus-visible') && setWho(p)}
+                onBlur={() => setWho(null)}
+                onKeyDown={() => (touch.current = false)}
+                onClick={(e) => {
+                  if (!touch.current || who === p) return;
+                  e.preventDefault();
+                  setWho(p);
+                }}
+              >
+                <span className="tag">
+                  <b>{p.name}</b>
+                  {p.note && <span>{p.note}</span>}
+                  <span className="f">Tap again for LinkedIn</span>
+                </span>
+              </A>
+            );
+          })}
+        </div>
+      </div>
+      <figcaption>
+        {caption}. <span className="m">Hover to see who's who.</span>
+        <span className="f">Tap a person to see who's who.</span>
+      </figcaption>
+    </figure>
+  );
+}
 
 function TransferTool() {
   const p = pages['transfer-tool'];
@@ -124,12 +174,7 @@ function TransferTool() {
       <section className="sec pad">
         <h2>Team and result</h2>
         <div style={{ marginTop: '1.8rem' }}>
-          <Photo
-            src={team.photo.src}
-            alt={team.photo.alt}
-            caption={`${team.photo.caption}. From left: Winson Teh, Joseph Davis Chamdani and Juwita Jessica Pangestu, with Kenneth Wu joining on Winson's phone.`}
-            max={1600}
-          />
+          <TeamPhoto {...team.photo} />
         </div>
         <div className="two" style={{ marginTop: '2.2rem' }}>
           <p className="about">{team.result}</p>

@@ -1,4 +1,5 @@
 import { Component, type ReactNode } from 'react';
+import { track } from '@/lib/track';
 
 const KEY = 'reloaded-at';
 
@@ -28,14 +29,17 @@ interface Props {
 }
 
 /** Keeps a problem on one page from leaving an empty screen. */
-export class Safety extends Component<Props, { failed: boolean; reloading: boolean }> {
-  state = { failed: false, reloading: false };
+export class Safety extends Component<Props, { failed: boolean; reloading: boolean; offline: boolean }> {
+  state = { failed: false, reloading: false, offline: false };
 
   static getDerivedStateFromError() {
     return { failed: true };
   }
   componentDidCatch(error: unknown) {
-    if (!this.props.quiet && isLoadError(error) && reloadOnce()) this.setState({ reloading: true });
+    // Any problem gets one reload, which also starts from the page's full HTML
+    if (!this.props.quiet && reloadOnce()) return this.setState({ reloading: true });
+    track('page-error', { page: location.pathname, error: String(error).slice(0, 120) });
+    if (!this.props.quiet) this.setState({ offline: isLoadError(error) });
   }
   componentDidUpdate(before: Props) {
     if (before.at !== this.props.at && this.state.failed) this.setState({ failed: false, reloading: false });
@@ -47,7 +51,7 @@ export class Safety extends Component<Props, { failed: boolean; reloading: boole
       <div className="site s-page">
         <main className="pad" style={{ paddingBlock: 'clamp(64px,14vw,180px)' }}>
           <h1>This page didn't load.</h1>
-          <p className="sub">Check your connection, then try again.</p>
+          <p className="sub">{this.state.offline ? 'Check your connection, then try again.' : 'Something broke on this page. Trying again usually fixes it.'}</p>
           <p className="links">
             <button className="btn" onClick={() => location.reload()}>
               Try again

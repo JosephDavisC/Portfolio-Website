@@ -11,7 +11,7 @@ import { isCalm, useScript } from '../scope';
 /* ---------- Roles ---------- */
 
 const ROWS: RowData[] = milestones.companies.map((c: any) => {
-  const { picture, logo, alt, name = c.name, links = [] } = COMPANIES[c.name];
+  const { picture, logo, alt, name = c.name, links = [], photos = [] } = COMPANIES[c.name];
   const roles: { title: string; dates: string; bullets: string[]; detailsLink?: string }[] = c.roles;
   const newest = when(roles[0].dates);
   const oldest = when(roles[roles.length - 1].dates);
@@ -29,6 +29,7 @@ const ROWS: RowData[] = milestones.companies.map((c: any) => {
         : `${/\d{4}/.test(start) ? start : `${start} ${oldest.slice(-4)}`} to ${newest.split(' to ')[1]}`,
     alt,
     year: roles[0].dates.match(/\d{4}/)![0],
+    photos: photos.map((src) => [src, c.roles.flatMap((r: any) => r.media ?? []).find((m: any) => m.src === src).caption]),
     place: c.location.split(/,| Metro/)[0],
     body: roles.map((r) => (
       <Fragment key={r.title}>
@@ -283,7 +284,7 @@ export default function Experience() {
           <>
             <Peek />
             <Live />
-            <Viewer id="see" label="Award" />
+            <Viewer id="see" />
           </>
         }
       >

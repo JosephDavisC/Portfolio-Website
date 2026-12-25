@@ -24,6 +24,7 @@
 :where(.s-list) .links{display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;margin-top:1.2rem;font-weight:500}
 :where(.s-list) #peek{width:330px;height:206px}
 :where(.s-list) .bye{display:flex;flex-wrap:wrap;gap:1rem 1.6rem;align-items:center;padding-block:clamp(60px,8vw,120px) 0;font-weight:500}:where(.s-list) .bye h2{width:100%}
+:where(.s-list) .more .thumbs{display:flex;gap:8px;margin-top:8px;font-size:1rem}:where(.s-list) .thumbs button{border-radius:5px;overflow:hidden}:where(.s-list) .thumbs img{display:block;width:auto;height:88px;border-radius:5px;transition:opacity .2s}@media(hover:hover){:where(.s-list) .thumbs button:hover img{opacity:.8}}
 @media(max-width:860px){
  :where(.s-list) .bar{gap:.4rem 1.15rem}:where(.s-list) .bar .btn{margin:.5rem 0 0;width:100%;text-align:center}
  :where(.s-list) .list h2 button,:where(.s-list) .list .big h2 button{grid-template-columns:52px minmax(0,1fr) 16px;gap:0 .95rem;padding:.85rem 0}

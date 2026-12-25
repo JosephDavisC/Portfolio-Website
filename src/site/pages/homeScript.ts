@@ -505,6 +505,7 @@ export function runHome(scope: Scope, page: HTMLDivElement) {
       rally!.drops = 0;
       rally!.hits++;
       tell(`${rally!.hits} in a row.`);
+      if (rally!.hits === 5) dispatchEvent(new Event('tennis-rally')); // rains tennis balls, see EasterEggs
       joe.pile.play('swing', 800);
     };
     on(ball, 'pointerdown', (e: PointerEvent) => {

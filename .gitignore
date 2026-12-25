@@ -10,68 +10,10 @@ coverage/
 *.local
 .env*
 .zip
-
-# FTP deployment credentials
-scripts/ftp-config.json
-
-# Deploy manifest (local artifact for incremental deploys)
-.deploy-manifest.json
-
-# API config 
-public/api/config.php
-
+.vscode/
 .claude/
 
-# Old portfolio archive (deployed via FTP only, not tracked in git)
-public/v1/
-
-# Standalone microsites & archived pages (deployed via FTP only, not tracked in git)
-public/whitespace/
-public/whitespace-solutions/
-public/whitespace-talents/
-public/archive/
-
-# VSCode workspace settings (local)
-.vscode/
-
-# Private the-path-growth pitch (deployed via FTP only, kept out of the public repo)
-src/pages/ThePathGrowthPage.tsx
-src/pages/ThePathGrowthV1Page.tsx
-public/api/visibility-check.php
-public/images/og-the-path-growth.png
-public/images/og-the-path-preview.html
-public/images/the-path-instagram.png
-public/logos/claude.svg
-public/logos/openai.svg
-public/logos/perplexity.svg
-public/logos/reddit.svg
-public/logos/the-path-logo.svg
-public/logos/tiktok.svg
-
-# Local deploy helper for the whitespace-talents microsite (not committed)
-scripts/sync-whitespace-talents.sh
-scripts/sync-whitespace-landing.sh
-
-# Ideosource portfolio logos (hosted for ideosource.com hotlinking, FTP-only)
-public/ideosource/
-
-# Private job tracker (FTP-only, never committed)
-public/jobs/
-public/jobs-data/
-public/api/jobs.php
-public/api/jobs-config.php
-scripts/push-jobs.js
-
-# Ask Joseph chat widget (private, deployed via FTP only)
-src/components/shared/AskJoseph.tsx
-src/components/shared/askJosephPdf.ts
-public/api/transcript.php
-public/fonts/pdf/
-public/Logo_Joseph_Square.png
-
-# Private page (personal, deployed via FTP only, never public on GitHub)
-public/owe/
-public/api/owe-config.php
-
-# Server-side mail handler, kept out of the repo
-public/api/contact.php
+# Local settings
+config.php
+*-config.php
+*-config.json

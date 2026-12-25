@@ -22,8 +22,9 @@ export const PROJECTS: Record<string, [string, string]> = {
 
 export type ListLink = [href: string, label: string];
 
-/** Companies on the Experience page. `picture` is the file name in /images/site/e and /images/site/l. */
-export const COMPANIES: Record<string, { picture: string; logo?: string; alt: string; name?: string; links?: ListLink[] }> = {
+/** Companies on the Experience page. `picture` is the file name in /images/site/e and /images/site/l.
+    `photos` are the extra ones in an open row. Their captions are in milestones.json. */
+export const COMPANIES: Record<string, { picture: string; logo?: string; alt: string; name?: string; links?: ListLink[]; photos?: string[] }> = {
   Cateroute: {
     picture: 'cateroute',
     logo: '/images/site/logo-cateroute.svg',
@@ -34,6 +35,7 @@ export const COMPANIES: Record<string, { picture: string; logo?: string; alt: st
     picture: 'whitespace',
     logo: '/images/site/logo-whitespace.svg',
     alt: 'Joseph with the Whitespace Solutions team on demo day',
+    photos: ['/Milestones/Whitespace/team-office.jpg'],
   },
   'Software Engineering Career Club at UW': { picture: 'swecc', alt: 'The SWECC logo' },
   'University of Washington Housing & Food Services': {
@@ -46,9 +48,18 @@ export const COMPANIES: Record<string, { picture: string; logo?: string; alt: st
     picture: 'bctech',
     alt: 'BC Tech Club officer team at Bellevue College, 2024',
     links: [['/blog/bc-hacks-2024/', 'Read about BC Hacks']],
+    photos: ['/media/bc-2.jpeg', '/media/bc-tech-meeting.jpeg'],
   },
-  'Stockbit / Bibit': { picture: 'stockbit', alt: 'Stockbit/Bibit Data Team in Jakarta, 2024' },
-  'Dev.Net.HS': { picture: 'devnet', alt: 'Dev.Net.HS student tech club in Jakarta, 2023' },
+  'Stockbit / Bibit': {
+    picture: 'stockbit',
+    alt: 'Stockbit/Bibit Data Team in Jakarta, 2024',
+    photos: ['/media/stockbit-photo.jpeg', '/media/stockbit-certificate.jpeg'],
+  },
+  'Dev.Net.HS': {
+    picture: 'devnet',
+    alt: 'Dev.Net.HS student tech club in Jakarta, 2023',
+    photos: ['/media/devnet-team-photo.webp'],
+  },
   'Touchten Games': {
     picture: 'touchten',
     alt: 'Touchten Games development team session in Jakarta, 2023',
@@ -58,11 +69,19 @@ export const COMPANIES: Record<string, { picture: string; logo?: string; alt: st
     picture: 'vrpark',
     alt: 'The Sea Monsters game logo',
     links: [['https://youtu.be/lgahuoczoiA?si=CwuUs_vg5XW6xPmv', 'Watch the game']],
+    photos: ['/media/vr-park-certificate.png'],
   },
   'StarCamp Asia': {
     picture: 'starcamp',
     alt: 'StarCamp Asia VR demo at NXC Summit Bali, 2022',
-    links: [['https://www.youtube.com/watch?v=0slx3VTl-Lw', 'Watch the coverage']],
+    links: [
+      ['https://www.youtube.com/watch?v=0slx3VTl-Lw', 'Watch the coverage'],
+      [
+        'https://www.antaranews.com/berita/3097153/starcamp-demonstrasikan-teknologi-metaverse-di-nxc-summit-bali',
+        'Read it in the news',
+      ],
+    ],
+    photos: ['/media/nxc-1.webp', '/media/starcamp-certificate.png'],
   },
 };
 

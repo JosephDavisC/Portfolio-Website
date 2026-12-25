@@ -111,9 +111,21 @@ export function Page({ look, children, after }: { look: string; children: ReactN
   );
 }
 
+/** My other pages, at the very end of every page */
+export const Social = () => (
+  <>
+    <A href="https://www.instagram.com/josephdavisc/">Instagram</A>
+    <A href="https://devpost.com/joseph-chamdani">Devpost</A>
+    <A href="https://medium.com/@joseph.chamdani">Medium</A>
+    <A href="https://freelance.joechamdani.com">Freelance</A>
+    <A href="https://status.joechamdani.com">Site status</A>
+  </>
+);
+
 export const Footer = () => (
   <footer className="pad">
     <span>Seattle, by way of Jakarta</span>
+    <Social />
   </footer>
 );
 

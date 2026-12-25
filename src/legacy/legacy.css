@@ -1,7 +1,2 @@
 /* The older pages and the chat widget use Tailwind. In its own layer, it can never win over the site's styles. */
 @import '../index.css' layer(legacy);
-
-/* The chat button sits in the corner, so it covers as little of the page as possible. */
-button[aria-label='Ask about Joseph'] {
-  bottom: calc(1rem + env(safe-area-inset-bottom));
-}
