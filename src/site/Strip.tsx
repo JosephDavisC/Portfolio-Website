@@ -13,6 +13,8 @@ export function Strip({ label, children }: { label: string; children: ReactNode 
   const box = useRef<HTMLDivElement>(null);
   const list = useRef<HTMLUListElement>(null);
   const line = useRef<HTMLDivElement>(null);
+  /** Where the arrows are taking the row, so quick clicks add up */
+  const goal = useRef<number | null>(null);
 
   useEffect(() => {
     const ul = list.current!;
@@ -32,31 +34,46 @@ export function Strip({ label, children }: { label: string; children: ReactNode 
     size.observe(ul);
     // The row gets wider as its photos load
     for (const li of ul.children) size.observe(li);
-    ul.addEventListener('scroll', draw, { passive: true });
+    let rest = 0;
+    const scrolled = () => {
+      draw();
+      clearTimeout(rest);
+      rest = window.setTimeout(() => (goal.current = null), 150);
+    };
+    ul.addEventListener('scroll', scrolled, { passive: true });
     draw();
     return () => {
       size.disconnect();
-      ul.removeEventListener('scroll', draw);
+      clearTimeout(rest);
+      ul.removeEventListener('scroll', scrolled);
     };
   }, []);
 
   const go = (way: 1 | -1) => {
     const ul = list.current!;
-    const start = ul.getBoundingClientRect().left;
-    const lefts = [...ul.children].map((li) => li.getBoundingClientRect().left - start);
-    const by = way > 0 ? lefts.find((x) => x > 4) : lefts.filter((x) => x < -4).pop();
-    ul.scrollBy({ left: by ?? way * ul.clientWidth, behavior: isCalm() ? 'instant' : 'smooth' });
+    const room = ul.scrollWidth - ul.clientWidth;
+    const zero = ul.getBoundingClientRect().left - ul.scrollLeft;
+    const stops = [...ul.children].map((li) => li.getBoundingClientRect().left - zero);
+    const from = goal.current ?? ul.scrollLeft;
+    const to = way > 0 ? stops.find((x) => x > from + 4) : stops.filter((x) => x < from - 4).pop();
+    const left = Math.max(0, Math.min(room, to ?? (way > 0 ? room : 0)));
+    if (Math.abs(left - ul.scrollLeft) < 1) return;
+    goal.current = left;
+    ul.scrollTo({ left, behavior: isCalm() ? 'instant' : 'smooth' });
   };
 
   /** Follows the mouse until it lets go. Touch keeps the browser's own swipe. */
   const drag = (e: Press, speed: () => number) => {
-    if (e.button) return;
+    // Control and click is the right click on a Mac
+    if (e.button || e.ctrlKey) return;
     const ul = list.current!;
+    goal.current = null;
     const { clientX, pointerId } = e;
     const from = ul.scrollLeft;
     let moved = false;
     const move = (m: PointerEvent) => {
       if (m.pointerId !== pointerId) return;
+      if (!m.buttons) return drop();
       const by = m.clientX - clientX;
       if (!moved && Math.abs(by) < 6) return;
       moved = true;

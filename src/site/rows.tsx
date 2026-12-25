@@ -132,7 +132,7 @@ export function runRows(scope: Scope, page: HTMLElement, onFilter: (name: string
     const mine = ++held;
     const until = performance.now() + (calm ? 0 : 600);
     const keep = () => {
-      if (mine !== held) return;
+      if (mine !== held || row.hidden) return;
       const by = row.getBoundingClientRect().top - top;
       if (Math.abs(by) > 0.5) scrollBy({ top: by, behavior: 'instant' });
       if (performance.now() < until) scope.frame(keep);
@@ -140,12 +140,13 @@ export function runRows(scope: Scope, page: HTMLElement, onFilter: (name: string
     keep();
   };
   // Anyone who scrolls meanwhile is in charge
-  for (const type of ['wheel', 'touchmove', 'keydown']) scope.on(window, type, () => held++, { passive: true });
+  for (const type of ['wheel', 'touchmove', 'keydown', 'pointerdown']) scope.on(window, type, () => held++, { passive: true });
   const api: Rows = {
     rows,
     busy: false,
     closeAll: () => rows.forEach((r) => set(r, false)),
     open(row, jump) {
+      held++;
       const wasOpen = row.classList.contains('open');
       const above = rows.slice(0, rows.indexOf(row)).some((r) => r.classList.contains('open'));
       const top = row.getBoundingClientRect().top;
@@ -164,6 +165,7 @@ export function runRows(scope: Scope, page: HTMLElement, onFilter: (name: string
     scope.on(b, 'click', () => {
       filters.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
       const name = b.dataset.f!;
+      held++;
       let n = 0;
       rows.forEach((r) => {
         r.hidden = name !== 'All' && r.dataset.c !== name;
