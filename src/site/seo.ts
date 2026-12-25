@@ -9,7 +9,8 @@ import projects from '@/data/projects.json';
 import { uploadDateTime } from '@/lib/episodes';
 
 export const SITE = 'https://joechamdani.com';
-const PREVIEW = `${SITE}/preview.png`;
+/** The share picture of a page: 1200x630, one of its own. */
+const card = (name: string) => `${SITE}/images/share/${name}.jpg`;
 const ME = { '@type': 'Person', '@id': `${SITE}/#joseph`, name: 'Joseph Davis Chamdani', url: `${SITE}/` };
 const SCHEMA = { '@context': 'https://schema.org' };
 
@@ -43,7 +44,7 @@ const HOME: Seo = {
   title: 'Joseph Davis Chamdani | Informatics @ UW',
   description:
     'Co-Founder of Cateroute. UW Informatics student specializing in AI, data, and product engineering. 1st place UW Claude Hackathon. Ex Sector, Stockbit.',
-  image: PREVIEW,
+  image: card('home'),
   data: [],
 };
 
@@ -57,14 +58,14 @@ function build() {
       title: 'Projects · Joseph Davis Chamdani',
       // Cateroute and the Whitespace platform are listed by hand on the page
       description: `${projects.length + 2} projects by Joseph Davis Chamdani: Cateroute, an AI transfer credit tool that won the UW Claude Hackathon, an open source dashboard, and VR games.`,
-      image: PREVIEW,
+      image: card('projects'),
       data: collection('Projects', '/projects/'),
     },
     '/projects/cateroute/': {
       title: 'Cateroute, software for catering teams · Joseph Davis Chamdani',
       description:
         'Joseph Davis Chamdani co-founded Cateroute with Juwita Jessica Pangestu. It keeps catering and banquet teams in sync, from the order to cleanup.',
-      image: PREVIEW,
+      image: card('cateroute'),
       data: [
         {
           ...SCHEMA,
@@ -83,13 +84,13 @@ function build() {
       title: 'Experience · Joseph Davis Chamdani',
       description:
         "Every internship, club, and job on Joseph Davis Chamdani's path: AI work at Whitespace, Sector, and Stockbit, game development at Touchten and VR Park.",
-      image: PREVIEW,
+      image: card('experience'),
       data: collection('Experience', '/experience/'),
     },
     '/blog/': {
       title: 'Blog & Articles · Joseph Davis Chamdani',
       description: BLOG_TEXT,
-      image: PREVIEW,
+      image: card('blog'),
       data: [
         {
           ...SCHEMA,
@@ -153,7 +154,7 @@ function build() {
     all[path] = {
       title,
       description: x.seo.description,
-      image: SITE + (x.ogImage || x.teamPhoto?.image || x.logo),
+      image: card(x.slug),
       data: [
         {
           ...SCHEMA,
@@ -175,7 +176,7 @@ function build() {
     all[path] = {
       title: `${c.title} · ${c.issuer} | Joseph Chamdani`,
       description: `${c.title} certification issued by ${c.issuer} (${c.issued}). View credential details and certificate.`,
-      image: SITE + c.fallbackImage,
+      image: card(c.slug),
       data: [
         {
           ...SCHEMA,

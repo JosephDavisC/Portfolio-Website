@@ -145,7 +145,11 @@ export function ScrollManager() {
       } catch {
         // storage is blocked
       }
-      if (y > 0) return window.scrollTo({ top: y, behavior: 'instant' });
+      // Never return scrollTo's result: new versions of Chrome give a Promise, and React would call it as a clean-up
+      if (y > 0) {
+        window.scrollTo({ top: y, behavior: 'instant' });
+        return;
+      }
       if (opened) return;
     }
     const target = (location.state as { scrollTo?: string } | null)?.scrollTo ?? hash;

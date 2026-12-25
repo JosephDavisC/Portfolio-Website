@@ -87,6 +87,15 @@
 :where(.s-home) .off{position:relative}:where(.s-home) .pile:not(.seen) figure{transform:translate(0,90px) rotate(0deg);opacity:0}
 :where(.s-home) .pile.seen figure{transition:transform .9s calc(var(--i)*70ms) var(--ease),opacity .4s calc(var(--i)*70ms)}:where(.s-home) .pile.ready figure{transition:transform .35s var(--ease)}:where(.s-home) .pile.ready figure.held,:where(.s-home) .pile.ready figure.fly{transition:none}
 
+/* Rackets and court photos */
+:where(.s-home) .court{grid-column:1/-1;border-block:1px solid var(--line)}
+:where(.s-home) .court summary{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1.1rem 0;font-weight:600;font-size:clamp(1.3rem,1.9vw,1.8rem);letter-spacing:-.035em;line-height:1.1;list-style:none;cursor:inherit}:where(.s-home) .court summary::-webkit-details-marker{display:none}
+:where(.s-home) .court summary::after{content:"";flex:none;width:18px;height:18px;background:linear-gradient(currentColor,currentColor) 50%/18px 2px no-repeat,linear-gradient(currentColor,currentColor) 50%/2px 18px no-repeat}:where(.s-home) .court[open] summary::after{background-size:18px 2px,0 0}@media(hover:hover){:where(.s-home) .court summary:hover{color:var(--accent)}}
+:where(.s-home) .court section{display:grid;grid-template-columns:minmax(150px,2fr) minmax(0,3fr) minmax(0,7fr);gap:clamp(18px,2.6vw,44px);align-items:center;padding:1.4rem 0 2.4rem}:where(.s-home) .court section+section{border-top:1px solid var(--line)}:where(.s-home) .court section>img{width:100%;height:auto;background:#EFEAE0;border-radius:6px;padding:6%}
+:where(.s-home) .court h3{font-size:clamp(1.6rem,2.6vw,2.4rem);letter-spacing:-.04em;line-height:1.05}:where(.s-home) .court h3+p{margin-top:.3rem;font-weight:500}:where(.s-home) .court dl{margin:1.1rem 0 0;font-size:1rem;line-height:1.35}:where(.s-home) .court dl div+div{margin-top:.55rem}:where(.s-home) .court dt{color:var(--soft)}:where(.s-home) .court dd{margin:0}
+:where(.s-home) .court ul{display:flex;gap:10px;list-style:none;padding:0;margin:0;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:8px}:where(.s-home) .court li{flex:none;scroll-snap-align:start}:where(.s-home) .court .zoom{display:block}:where(.s-home) .court .zoom img{display:block;height:clamp(230px,25vw,360px);width:auto;border-radius:5px}
+@media(max-width:860px){:where(.s-home) .court section{grid-template-columns:minmax(0,2fr) minmax(0,3fr)}:where(.s-home) .court ul{grid-column:1/-1}}
+
 /* 3 break it */
 :where(.s-home) .break{padding-block:clamp(70px,9vw,140px)}
 :where(.s-home) .break{position:relative}:where(.s-home) .break .joe2{position:absolute;right:var(--pad);bottom:clamp(60px,8vw,130px);width:clamp(190px,25vw,370px)}
@@ -123,7 +132,7 @@
 :where(.s-home) .end{padding-top:clamp(80px,9vw,140px);position:relative;overflow:hidden}
 :where(.s-home) .end h2{font-size:clamp(3rem,8.6vw,8.4rem);line-height:.95}
 :where(.s-home) .end .in{display:flex;flex-wrap:wrap;gap:.6rem 1.7rem;align-items:center;margin-top:1.8rem;font-weight:500;padding-right:clamp(250px,31vw,500px)}
-:where(.s-home) .end .joe{position:absolute;right:var(--pad);bottom:0;width:clamp(250px,31vw,500px)}
+:where(.s-home) .end .also{display:flex;flex-wrap:wrap;gap:.5rem 1.4rem;margin-top:1.3rem;padding-right:clamp(250px,31vw,500px);color:var(--soft);font-size:1rem}:where(.s-home) .end .joe{position:absolute;right:var(--pad);bottom:0;width:clamp(250px,31vw,500px)}
 :where(.s-home) .end .hint{position:absolute;right:calc(var(--pad) + clamp(250px,31vw,500px)*.86);bottom:74px;color:var(--soft);font-size:1rem;pointer-events:none}
 
 @media(max-width:860px){
@@ -141,7 +150,7 @@
  :where(.s-home) .break .joe2{bottom:52px;right:8px;width:clamp(124px,36vw,200px)}
  :where(.s-home) .off{grid-template-columns:minmax(0,1fr)}:where(.s-home) .pile{aspect-ratio:1.02;max-width:560px;justify-self:center}@media(max-height:559px){:where(.s-home) .pile{aspect-ratio:.82}}:where(.s-home) .pile figure{width:calc(var(--w)*1.22);left:min(var(--x),calc(100% - var(--w)*1.22))}:where(.s-home) .break .row{display:block;margin-top:1.6rem}:where(.s-home) .break .row p{width:min(34em,58vw);min-height:7.6em;margin-top:1.2rem}
  :where(.s-home) .roles figure{min-height:0}
- :where(.s-home) #peek{display:none}:where(.s-home) .end .in{padding-right:0}:where(.s-home) .end .joe{width:clamp(180px,50vw,250px);right:4px}:where(.s-home) .end .hint{right:auto;left:var(--pad);bottom:76px}:where(.s-home) .end footer{margin-top:clamp(150px,42vw,215px)}
+ :where(.s-home) #peek{display:none}:where(.s-home) .end :is(.in,.also){padding-right:0}:where(.s-home) .end .joe{width:clamp(180px,50vw,250px);right:4px}:where(.s-home) .end .hint{right:auto;left:var(--pad);bottom:76px}:where(.s-home) .end footer{margin-top:clamp(150px,42vw,215px)}
 }
 @media(max-width:860px),(max-height:559px){
  :where(.s-home) .trip{height:auto!important}:where(.s-home) .trip .pin{position:static;height:auto;display:block;padding-block:0}

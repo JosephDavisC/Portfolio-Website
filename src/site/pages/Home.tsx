@@ -1,8 +1,9 @@
 import { Fragment, useState, type CSSProperties } from 'react';
 import articles from '@/data/articles.json';
 import { A } from '../links';
-import { JoeFrame, Page } from '../parts';
+import { JoeFrame, Page, Social, Viewer } from '../parts';
 import { useScript } from '../scope';
+import { Court } from './Court';
 import { runHome } from './homeScript';
 
 /** Plain text, and the phrases that show a photo */
@@ -110,7 +111,7 @@ export default function Home() {
   const ref = useScript(runHome);
   return (
     <div ref={ref}>
-      <Page look="s-home">
+      <Page look="s-home" after={<Viewer />}>
         <section className="hero pad">
           <div>
             <h1 id="story">
@@ -622,6 +623,7 @@ export default function Home() {
               </svg>
             </button>
           </div>
+          <Court />
         </section>
         <section className="latest pad">
           <h2>Latest stories</h2>
@@ -665,6 +667,9 @@ export default function Home() {
               Joe Builds Things
             </A>
           </div>
+          <p className="also">
+            <Social />
+          </p>
           <p className="hint">Mini Joe is ticklish. Poke him.</p>
           <JoeFrame id="bigjoe" className="mj joe" pose="idle" label="Poke Mini Joe" />
           <footer>

@@ -36,34 +36,6 @@ function checkOgImageFormat() {
   const bad = /\.(svg|webp)$/i;
   let checked = 0;
 
-  const experiences = readJson('src/data/experiences.json');
-  for (const [slug, exp] of Object.entries(experiences)) {
-    // ogImage wins, else the generator falls back to teamPhoto then logo.
-    const effective = exp.ogImage || exp.teamPhoto?.image || exp.logo;
-    if (!effective) continue;
-    checked++;
-    if (bad.test(effective)) {
-      fail(
-        'og-image-format',
-        `experiences.json "${slug}" resolves its og:image to ${effective}`,
-        'point ogImage at a .jpg or .png; the render site can still serve webp via <picture>'
-      );
-    }
-  }
-
-  // credentials.fallbackImage is this page's og:image in generate-static-pages.js
-  for (const cred of readJson('src/data/credentials.json')) {
-    if (!cred.fallbackImage) continue;
-    checked++;
-    if (bad.test(cred.fallbackImage)) {
-      fail(
-        'og-image-format',
-        `credentials.json "${cred.slug}" fallbackImage is ${cred.fallbackImage}`,
-        'use a .jpg or .png; it doubles as the og:image for that credential page'
-      );
-    }
-  }
-
   // the hand-written tags in index.html
   const html = read('index.html');
   for (const m of html.matchAll(/(og:image|twitter:image)" content="([^"]+)"/g)) {

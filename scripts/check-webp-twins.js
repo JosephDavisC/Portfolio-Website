@@ -63,6 +63,8 @@ export function checkWebpTwins() {
     const src = fs.readFileSync(file, 'utf8');
     for (const m of src.matchAll(RASTER)) {
       const ref = m[1];
+      // Share pictures are only for link previews, which can't show WebP
+      if (ref.startsWith('/images/share/')) continue;
       const original = path.join(PUBLIC, ref);
       // Only images that actually ship are our problem. A path that does not
       // resolve at all is a different bug and not what this guard is for.

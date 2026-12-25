@@ -22,6 +22,7 @@ function links(p: Project): RowData['links'] {
   if (p.demo2) list.push([p.demo2, p.demo2Label ?? 'Demo']);
   if (p.demo3) list.push([p.demo3, p.demo3Label ?? 'Demo']);
   if (p.medium) list.push([p.medium, p.mediumLabel === 'Blog' ? 'How I built it' : 'Read the article']);
+  if (p.devpost) list.push([p.devpost, 'Devpost']);
   if (p.github) list.push([p.github, p.github.includes('NVIDIA/') ? 'See the contribution' : 'Code']);
   return list;
 }

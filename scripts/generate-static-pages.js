@@ -4,6 +4,7 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath, pathToFileURL } from 'url';
 import react from '@vitejs/plugin-react-swc';
+import sharp from 'sharp';
 import { build } from 'vite';
 import { checkWebpTwins } from './check-webp-twins.js';
 import { checkContentRules } from './check-content-rules.js';
@@ -189,6 +190,9 @@ function headTags(address, seo) {
     og('og:title', seo.title),
     og('og:description', seo.description),
     og('og:image', seo.image),
+    og('og:image:width', '1200'),
+    og('og:image:height', '630'),
+    og('og:image:alt', seo.title),
     og('og:site_name', 'Joseph Davis Chamdani'),
     og('og:locale', 'en_US'),
     ...(seo.published ? [og('article:published_time', seo.published), og('article:modified_time', seo.modified)] : []),
@@ -204,6 +208,15 @@ function headTags(address, seo) {
 /** Interior pages leave out the home page's photo preload and its text for readers without JavaScript */
 const interior = (html) =>
   swap(swap(html, /\s*<link rel="preload" as="image" href="\/Joseph_Chamdani\.webp"[^>]*>/, ''), /<!-- Semantic content[\s\S]*?<\/noscript>/, '');
+
+/** Every page has a share picture of its own, 1200x630, in a format every app shows */
+const cards = new Map();
+for (const [address, { image }] of Object.entries(SEO)) {
+  if (cards.has(image)) throw new Error(`${address} and ${cards.get(image)} share the picture ${image}`);
+  cards.set(image, address);
+  const { width, height, format } = await sharp(path.join(distPath, image.replace(SITE, ''))).metadata();
+  if (width !== 1200 || height !== 630 || !/jpe?g|png/.test(format)) throw new Error(`${address}: ${image} is ${width}x${height} ${format}, not 1200x630`);
+}
 
 /** The file with the page's code, so the browser can fetch it early */
 const CHUNKS = [
