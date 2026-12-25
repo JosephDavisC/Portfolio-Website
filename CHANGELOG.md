@@ -2,6 +2,15 @@
 
 The history of joechamdani.com, newest first. Each version links its GitHub Release, which has the full notes. All dates are Pacific time (America/Los_Angeles). A version's date is the day its GitHub Release was published. PR numbers link to the pull request.
 
+## v3.1.0: Share pictures and old favorites (24 Dec 2026)
+
+[Release notes](https://github.com/JosephDavisC/Portfolio-Website/releases/tag/v3.1.0) · [#20](https://github.com/JosephDavisC/Portfolio-Website/pull/20)
+
+- **Fixed "This page didn't load."** In newer versions of Chrome, opening a page after reloading halfway down another one could fail.
+- **Share pictures.** Every page has its own picture when you share the link.
+- **Names on the team photo.** Point at someone, or tap them on a phone, to see who they are.
+- **Back from the old site.** My rackets and court photos, more photos from each role, and links to Instagram, Devpost and Medium.
+
 ## v3.0.1: Menu and up button (24 Dec 2026)
 
 [Release notes](https://github.com/JosephDavisC/Portfolio-Website/releases/tag/v3.0.1)
