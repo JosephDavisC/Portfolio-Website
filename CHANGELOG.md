@@ -2,6 +2,15 @@
 
 The history of joechamdani.com, newest first. Each version links its GitHub Release, which has the full notes. All dates are Pacific time (America/Los_Angeles). A version's date is the day its GitHub Release was published. PR numbers link to the pull request.
 
+## v3.1.3: Buttons, hover and menu (25 Dec 2026)
+
+[Release notes](https://github.com/JosephDavisC/Portfolio-Website/releases/tag/v3.1.3) · [#22](https://github.com/JosephDavisC/Portfolio-Website/pull/22)
+
+- **Round buttons.** The up and chat buttons move out of the way while you scroll down on phones and small windows.
+- **Hover.** Buttons fill from the left, links get a thicker line, and Mini Joe greets you when you point at him.
+- **Menu.** A line marks the page you are on, and "Work" is now "Projects".
+- **Fixed the recommendations.** On an iPhone, "Hear from someone else" could keep the last person's photo.
+
 ## v3.1.2: Simpler share pictures (24 Dec 2026)
 
 [Release notes](https://github.com/JosephDavisC/Portfolio-Website/releases/tag/v3.1.2)
