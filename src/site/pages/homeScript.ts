@@ -409,6 +409,8 @@ export function runHome(scope: Scope, page: HTMLDivElement) {
         e.preventDefault();
         act(f);
       });
+      // Screen readers and voice control send only a click
+      on(f, 'click', (e: MouseEvent) => e.detail === 0 && act(f));
     });
 
     // Tap a photo and something happens

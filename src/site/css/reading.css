@@ -16,7 +16,7 @@
 
 /* Article */
 :where(.s-page) .read{display:grid;grid-template-columns:clamp(190px,18vw,270px) minmax(0,1fr);gap:clamp(28px,5vw,96px);padding-top:clamp(36px,4.4vw,70px)}
-:where(.s-page) .rail{position:sticky;top:clamp(30px,12vh,110px);align-self:start;padding-left:78px;min-height:240px}
+:where(.s-page) .rail{display:block;height:auto;position:sticky;top:clamp(30px,12vh,110px);align-self:start;padding-left:78px;min-height:240px}
 :where(.s-page) .rail::before{content:"";position:absolute;left:32px;top:0;bottom:0;width:2px;background:var(--line)}
 :where(.s-page) .rail ol{list-style:none;padding:0}:where(.s-page) .rail a{display:block;padding:.42rem 0;text-decoration:none;line-height:1.25;color:var(--soft);font-size:1rem;transition:color .2s}:where(.s-page) .rail a[aria-current]{color:var(--ink);font-weight:600}:where(.s-page) .rail a:hover{color:var(--accent)}
 :where(.s-page) .rail .mj{position:absolute;left:0;top:-14px;width:66px;transition:transform .5s var(--ease);background:var(--bg);pointer-events:none}

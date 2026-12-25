@@ -81,6 +81,15 @@ const MOVED: Record<string, [path: string, id?: string]> = {
   blog: ['/blog/'],
 };
 
+/** A full page load always has the key "default", so the address is part of it too. */
+const placeKey = (location: { key: string; pathname: string }) => `scroll:${location.key}:${location.pathname}`;
+
+/** True for a reload or a real back or forward, not for a typed address or a normal link. */
+const isReturn = () => {
+  const [load] = performance.getEntriesByType('navigation') as PerformanceNavigationTiming[];
+  return load?.type === 'reload' || load?.type === 'back_forward';
+};
+
 /** New pages open at the top. Back and forward return to where you were. */
 export function ScrollManager() {
   const location = useLocation();
@@ -94,7 +103,7 @@ export function ScrollManager() {
 
   // Remember the position of each visited page
   useEffect(() => {
-    const key = `scroll:${location.key}`;
+    const key = placeKey(location);
     let timer = 0;
     const save = () => {
       try {
@@ -114,7 +123,7 @@ export function ScrollManager() {
       removeEventListener('scroll', later);
       removeEventListener('pagehide', save);
     };
-  }, [location.key]);
+  }, [location]);
 
   useEffect(() => {
     const opened = first.current;
@@ -129,15 +138,15 @@ export function ScrollManager() {
     if (hash && window.location.hash) {
       history.replaceState({ ...history.state, usr: { scrollTo: hash } }, '', location.pathname + location.search);
     }
-    if (type === 'POP') {
+    if (type === 'POP' && !hash && (!opened || isReturn())) {
       let y = 0;
       try {
-        y = Number(sessionStorage.getItem(`scroll:${location.key}`));
+        y = Number(sessionStorage.getItem(placeKey(location)));
       } catch {
         // storage is blocked
       }
       if (y > 0) return window.scrollTo({ top: y, behavior: 'instant' });
-      if (opened && !hash) return;
+      if (opened) return;
     }
     const target = (location.state as { scrollTo?: string } | null)?.scrollTo ?? hash;
     if (!target || !scrollToId(target, 'instant')) window.scrollTo({ top: 0, behavior: 'instant' });

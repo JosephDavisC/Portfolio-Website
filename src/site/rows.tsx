@@ -210,6 +210,10 @@ export function runRows(scope: Scope, page: HTMLElement, onFilter: (name: string
   /* A link like /projects/#cateroute opens that row */
   const id = history.state?.usr?.scrollTo ?? location.hash.slice(1);
   const hit = id && rows.find((r) => r.dataset.p === id);
-  if (hit) api.open(hit, true);
+  if (hit) {
+    api.open(hit, true);
+    // Once is enough: a reload or Back should return to where the visitor was
+    scope.wait(() => history.replaceState({ ...history.state, usr: null }, ''), 0);
+  }
   return api;
 }

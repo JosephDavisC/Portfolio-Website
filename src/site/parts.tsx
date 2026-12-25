@@ -66,8 +66,11 @@ function Nav() {
 export function Page({ look, children, after }: { look: string; children: ReactNode; after?: ReactNode }) {
   return (
     <div className={`site ${look}`}>
+      <A className="skip" href="#main">
+        Skip to content
+      </A>
       <Nav />
-      <main>{children}</main>
+      <main id="main">{children}</main>
       <span id="new-tab" hidden>
         Opens in a new tab
       </span>

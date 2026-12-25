@@ -1,4 +1,5 @@
 import { Fragment, useState, type CSSProperties } from 'react';
+import articles from '@/data/articles.json';
 import { A } from '../links';
 import { JoeFrame, Page } from '../parts';
 import { useScript } from '../scope';
@@ -621,6 +622,26 @@ export default function Home() {
               </svg>
             </button>
           </div>
+        </section>
+        <section className="latest pad">
+          <h2>Latest stories</h2>
+          <ul>
+            {articles.slice(0, 3).map((a) => (
+              <li key={a.id}>
+                <A href={a.hasFullArticle ? `/blog/${a.id}/` : a.externalLinks![0].url}>
+                  <span className="cover">
+                    <img src={`/images/site/a/cover-${a.id}.webp`} width={960} height={600} alt="" loading="lazy" decoding="async" />
+                  </span>
+                  <h3>{a.title}</h3>
+                  <span className="soft">
+                    {a.date}, {a.readTime}
+                    {!a.hasFullArticle && ', on Medium'}
+                  </span>
+                </A>
+              </li>
+            ))}
+          </ul>
+          <A href="/blog/">See all {articles.length} stories</A>
         </section>
         <img id="peek" alt="" width={270} height={200} decoding="async" />
         <section className="end pad" id="contact">
