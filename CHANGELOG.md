@@ -2,6 +2,12 @@
 
 The history of joechamdani.com, newest first. Each version links its GitHub Release, which has the full notes. All dates are Pacific time (America/Los_Angeles). A version's date is the day its GitHub Release was published. PR numbers link to the pull request.
 
+## v3.1.5: Profile links (29 Dec 2026)
+
+[Release notes](https://github.com/JosephDavisC/Portfolio-Website/releases/tag/v3.1.5)
+
+- **Profile links.** The profile list that search engines read on the homepage now includes ORCID and the academic site. Cateroute stays listed as the company.
+
 ## v3.1.4: Button logos (25 Dec 2026)
 
 [Release notes](https://github.com/JosephDavisC/Portfolio-Website/releases/tag/v3.1.4)
