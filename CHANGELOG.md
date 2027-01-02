@@ -2,6 +2,14 @@
 
 The history of joechamdani.com, newest first. Each version links its GitHub Release, which has the full notes. All dates are Pacific time (America/Los_Angeles). A version's date is the day its GitHub Release was published. PR numbers link to the pull request.
 
+## v3.1.6: Article pictures (1 Jan 2027)
+
+[Release notes](https://github.com/JosephDavisC/Portfolio-Website/releases/tag/v3.1.6)
+
+- **Article pictures.** Every article shows its picture under the title again. The redesign had left it out.
+- **Sharper BC Hacks picture.** It now comes from a larger original.
+- **Build check.** The build stops if an article has no picture at the top.
+
 ## v3.1.5: Profile links (29 Dec 2026)
 
 [Release notes](https://github.com/JosephDavisC/Portfolio-Website/releases/tag/v3.1.5)
