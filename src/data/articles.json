@@ -8,6 +8,7 @@
     "location": "Seattle, WA",
     "preview": "A self-hosted dashboard for my calendar, tasks, shifts and pay, job hunt and diary, built in 15 days. How it works, and how I open sourced it without leaking my life.",
     "thumbnail": "article_media/personal-dashboard/cover.webp",
+    "thumbnailAlt": "Cover that reads One screen for my daily life, now open source, above the dashboard home page with a cartoon Joseph on each side",
     "ogImage": "article_media/personal-dashboard/og.jpg",
     "thumbnailFit": "contain",
     "thumbnailBg": "#F9F7F2",
@@ -25,6 +26,7 @@
     "preview": "My VPS renewed its own certificates every night for months. Then one alert told me three sites were about to expire, and the answer I was confident about turned out to be wrong.",
     "ogImage": "images/share/ssl-renewal-quietly-died-2.jpg",
     "thumbnail": "article_media/ssl-renewal-quietly-died/uptime-history.webp",
+    "thumbnailAlt": "Uptime history for INFO 380 from June to August 2026, mostly red days until it turns green in August",
     "thumbnailFit": "contain",
     "thumbnailBg": "#121826",
     "tags": ["Infrastructure", "Debugging"],
@@ -56,6 +58,7 @@
     "preview": "How I moved from Indonesia to Seattle at 15, skipped two years of high school, and made it to the University of Washington as a junior in Informatics.",
     "ogImage": "images/share/my-journey-2.jpg",
     "thumbnail": "article_media/journey/Graduation_Peace.webp",
+    "thumbnailAlt": "Joseph holding his Bellevue College diploma and making a peace sign on the graduation stage",
     "tags": ["Personal", "Education", "Journey"],
     "hasFullArticle": true
   },
@@ -88,6 +91,7 @@
     "preview": "After helping organize and launch BC Hacks 2024, I was invited to give a lecture at Bellevue College about how to run a successful hackathon. This session was specially arranged for a group of 20+ Korean exchange students visiting from Korea.",
     "ogImage": "images/share/bc-hacks-2024-2.jpg",
     "thumbnail": "media/BCHACKS_Thumbnail.webp",
+    "thumbnailAlt": "Joseph giving the BC Hacks lecture to a full classroom at Bellevue College",
     "externalLinks": [
       {
         "url": "https://youtu.be/ydpdE1oaEcI?si=iBYgt3G78uXj6lzT",

@@ -29,6 +29,7 @@
 :where(.s-page) .prose .short{border-top:2px solid var(--ink);border-bottom:1px solid var(--line);padding:1.1rem 0 1.3rem}:where(.s-page) .prose .short p:first-child{font-weight:600}:where(.s-page) .prose .short p+p{margin-top:.4rem;font-size:1.3rem;line-height:1.48;letter-spacing:-.01em}
 :where(.s-page) .prose :is(figure,.pair){margin-block:2.3rem}
 :where(.s-page) .prose .pair figure{margin:0}
+:where(.s-page) .prose>.top{margin-block:0 clamp(28px,3.4vw,52px)}:where(.s-page) .prose>.top+*{margin-top:0}
 :where(.s-page) .pair{display:flex;gap:clamp(10px,1.4vw,20px);align-items:flex-start}:where(.s-page) .pair figure{margin:0;flex:var(--r) 1 0;min-width:0}
 :where(.s-page) .phones{max-width:560px}
 :where(.s-page) .tall1{max-width:620px}

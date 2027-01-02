@@ -10,7 +10,7 @@ import { ARTICLES } from '../extras';
 import { addJoe } from '../joe';
 import { A } from '../links';
 import { Mark } from '../Mark';
-import { Bye, JoeFrame, MiniJoe, Page, UpNext, Viewer } from '../parts';
+import { Bye, JoeFrame, MiniJoe, Page, Photo, UpNext, Viewer } from '../parts';
 import { has, isCalm, useScript } from '../scope';
 import { cover } from './Blog';
 import NotFound from './NotFound';
@@ -50,7 +50,10 @@ function CopyLink({ url, onCopy }: { url: string; onCopy: () => void }) {
 
 function Story({ id }: { id: string }) {
   const at = FULL.findIndex((a) => a.id === id);
-  const a = FULL[at] as (typeof FULL)[number] & { externalLinks?: { url: string; text: string }[] };
+  const a = FULL[at] as (typeof FULL)[number] & {
+    thumbnailHref?: string;
+    externalLinks?: { url: string; text: string }[];
+  };
   const next = FULL[(at + 1) % FULL.length];
   const { default: Body, headings } = BODIES[id];
   const contents = a.externalLinks?.length ? [...headings, ['related-resources', 'Related Resources']] : headings;
@@ -130,6 +133,14 @@ function Story({ id }: { id: string }) {
               </ol>
             </nav>
             <div className="prose">
+              <Photo
+                className="top"
+                src={`/${a.thumbnail}`}
+                max={1600}
+                alt={a.thumbnailAlt!}
+                href={a.thumbnailHref ?? a.externalLinks?.[0]?.url}
+                eager
+              />
               <Body />
               {a.externalLinks?.length > 0 && (
                 <>

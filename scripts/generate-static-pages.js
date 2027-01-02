@@ -246,6 +246,8 @@ function write(address, html) {
 for (const [address, seo] of Object.entries(SEO)) {
   const body = await render(address);
   if (!body.includes('<h1')) throw new Error(`${address} was drawn without a heading`);
+  // The redesign dropped the picture at the top of every story and nothing noticed
+  if (/^\/blog\/.+/.test(address) && !/<figure class="top"[\s\S]*?<img [^>]*alt="[^"]/.test(body)) throw new Error(`${address} has no thumbnail at the top`);
   let html = swap(template, '<html lang="en">', `<html lang="en" data-path="${address}">`);
   html = swap(html, '<div id="root"></div>', `<div id="root">${body}</div>`);
   html = swap(html, '</head>', `  ${chunkFor(address)}\n  </head>`);
